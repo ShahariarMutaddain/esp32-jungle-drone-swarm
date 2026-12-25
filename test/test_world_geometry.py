@@ -39,6 +39,10 @@ class WorldGeometryTest(unittest.TestCase):
 
         self.assertEqual(len(namespaces), 20)
         self.assertEqual(cam_sensors, 10)
+        # Verify every animal sits cleanly outside the central clearing (>= 9.5 m from origin)
+        for m in an_m:
+            px, py, _ = [float(v) for v in m.findtext("pose").split()[:3]]
+            self.assertGreaterEqual((px * px + py * py) ** 0.5, 9.5, f"{m.attrib['name']} too close!")
 
 
 if __name__ == "__main__":

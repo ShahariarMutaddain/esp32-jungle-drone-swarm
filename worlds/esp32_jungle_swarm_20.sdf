@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <sdf version="1.9">
   <world name="esp32_jungle_swarm_20">
-    <physics name="3ms" type="ignored">
-      <max_step_size>0.003</max_step_size>
+    <physics name="4ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
       <real_time_factor>1.0</real_time_factor>
     </physics>
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
@@ -12,9 +12,9 @@
       <render_engine>ogre2</render_engine>
     </plugin>
     <scene>
-      <ambient>0.60 0.65 0.60 1.0</ambient>
+      <ambient>0.65 0.70 0.65 1.0</ambient>
       <background>0.62 0.80 0.90 1.0</background>
-      <shadows>true</shadows>
+      <shadows>false</shadows>
     </scene>
     <gui fullscreen="0">
       <plugin filename="MinimalScene" name="3D View">
@@ -127,7 +127,7 @@
       </plugin>
     </gui>
     <light type="directional" name="sun">
-      <cast_shadows>true</cast_shadows>
+      <cast_shadows>false</cast_shadows>
       <pose>0 0 18 0 0 0</pose>
       <diffuse>0.95 0.92 0.84 1.0</diffuse>
       <specular>0.28 0.28 0.25 1.0</specular>
@@ -469,7 +469,7 @@
       <static>true</static>
       <link name="trees_link">
         <visual name="tree_00_trunk">
-          <pose relative_to="trees_link">-9.8800 -1.5700 1.6700 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-15.7500 -2.5000 1.6700 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
               <radius>0.19</radius>
@@ -483,7 +483,7 @@
           </material>
         </visual>
         <collision name="tree_00_col">
-          <pose relative_to="trees_link">-9.88 -1.57 1.67 0 0 0</pose>
+          <pose relative_to="trees_link">-15.75 -2.50 1.67 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.19</radius>
@@ -492,7 +492,7 @@
           </geometry>
         </collision>
         <visual name="tree_00_can_a">
-          <pose relative_to="trees_link">-9.8800 -1.5700 3.3400 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-15.7500 -2.5000 3.3400 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.81</radius>
@@ -505,7 +505,7 @@
           </material>
         </visual>
         <visual name="tree_00_can_b">
-          <pose relative_to="trees_link">-9.1198 -2.0225 3.9735 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-14.9898 -2.9525 3.9735 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.30</radius>
@@ -518,7 +518,7 @@
           </material>
         </visual>
         <visual name="tree_00_can_c">
-          <pose relative_to="trees_link">-10.5678 -0.9908 3.0142 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-16.4378 -1.9208 3.0142 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.16</radius>
@@ -531,7 +531,7 @@
           </material>
         </visual>
         <visual name="tree_01_trunk">
-          <pose relative_to="trees_link">-0.5100 -4.6800 2.0750 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-0.7400 -6.7300 2.0750 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
               <radius>0.23</radius>
@@ -545,7 +545,7 @@
           </material>
         </visual>
         <collision name="tree_01_col">
-          <pose relative_to="trees_link">-0.51 -4.68 2.08 0 0 0</pose>
+          <pose relative_to="trees_link">-0.74 -6.73 2.08 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.23</radius>
@@ -554,7 +554,7 @@
           </geometry>
         </collision>
         <visual name="tree_01_can_a">
-          <pose relative_to="trees_link">-0.5100 -4.6800 4.1500 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-0.7400 -6.7300 4.1500 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.79</radius>
@@ -567,7 +567,7 @@
           </material>
         </visual>
         <visual name="tree_01_can_b">
-          <pose relative_to="trees_link">0.2418 -5.1275 4.7765 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">0.0118 -7.1775 4.7765 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.29</radius>
@@ -580,7 +580,7 @@
           </material>
         </visual>
         <visual name="tree_01_can_c">
-          <pose relative_to="trees_link">-1.1902 -4.1072 3.8278 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-1.4202 -6.1572 3.8278 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.15</radius>
@@ -593,11 +593,11 @@
           </material>
         </visual>
         <visual name="tree_02_trunk">
-          <pose relative_to="trees_link">3.7200 11.0100 1.5850 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">7.5400 4.7400 1.4100 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.2</radius>
-              <length>3.17</length>
+              <radius>0.26</radius>
+              <length>2.82</length>
             </cylinder>
           </geometry>
           <material>
@@ -607,59 +607,59 @@
           </material>
         </visual>
         <collision name="tree_02_col">
-          <pose relative_to="trees_link">3.72 11.01 1.58 0 0 0</pose>
+          <pose relative_to="trees_link">7.54 4.74 1.41 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.2</radius>
-              <length>3.17</length>
+              <radius>0.26</radius>
+              <length>2.82</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_02_can_a">
-          <pose relative_to="trees_link">3.7200 11.0100 3.1700 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">7.5400 4.7400 2.8200 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>2.01</radius>
+              <radius>1.88</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_02_can_b">
-          <pose relative_to="trees_link">4.5642 10.5075 3.8735 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">8.3296 4.2700 3.4780 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.45</radius>
+              <radius>1.35</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_02_can_c">
-          <pose relative_to="trees_link">2.9562 11.6532 2.8082 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">6.8256 5.3416 2.4816 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.29</radius>
+              <radius>1.20</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_03_trunk">
-          <pose relative_to="trees_link">-11.2200 -6.0600 2.1550 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.1100 -9.0500 1.8050 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.2</radius>
-              <length>4.31</length>
+              <radius>0.27</radius>
+              <length>3.61</length>
             </cylinder>
           </geometry>
           <material>
@@ -669,59 +669,59 @@
           </material>
         </visual>
         <collision name="tree_03_col">
-          <pose relative_to="trees_link">-11.22 -6.06 2.15 0 0 0</pose>
+          <pose relative_to="trees_link">-6.11 -9.05 1.80 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.2</radius>
-              <length>4.31</length>
+              <radius>0.27</radius>
+              <length>3.61</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_03_can_a">
-          <pose relative_to="trees_link">-11.2200 -6.0600 4.3100 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.1100 -9.0500 3.6100 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.95</radius>
+              <radius>1.23</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_03_can_b">
-          <pose relative_to="trees_link">-10.4010 -6.5475 4.9925 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-5.5934 -9.3575 4.0405 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.40</radius>
+              <radius>0.89</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_03_can_c">
-          <pose relative_to="trees_link">-11.9610 -5.4360 3.9590 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.5774 -8.6564 3.3886 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.25</radius>
+              <radius>0.79</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_04_trunk">
-          <pose relative_to="trees_link">2.6500 9.0200 1.6750 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-9.2900 -2.6000 1.5500 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.17</radius>
-              <length>3.35</length>
+              <radius>0.22</radius>
+              <length>3.1</length>
             </cylinder>
           </geometry>
           <material>
@@ -731,19 +731,19 @@
           </material>
         </visual>
         <collision name="tree_04_col">
-          <pose relative_to="trees_link">2.65 9.02 1.68 0 0 0</pose>
+          <pose relative_to="trees_link">-9.29 -2.60 1.55 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.17</radius>
-              <length>3.35</length>
+              <radius>0.22</radius>
+              <length>3.1</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_04_can_a">
-          <pose relative_to="trees_link">2.6500 9.0200 3.3500 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-9.2900 -2.6000 3.1000 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.41</radius>
+              <radius>1.98</radius>
             </sphere>
           </geometry>
           <material>
@@ -753,10 +753,10 @@
           </material>
         </visual>
         <visual name="tree_04_can_b">
-          <pose relative_to="trees_link">3.2422 8.6675 3.8435 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-8.4584 -3.0950 3.7930 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.02</radius>
+              <radius>1.43</radius>
             </sphere>
           </geometry>
           <material>
@@ -766,10 +766,10 @@
           </material>
         </visual>
         <visual name="tree_04_can_c">
-          <pose relative_to="trees_link">2.1142 9.4712 3.0962 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-10.0424 -1.9664 2.7436 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.90</radius>
+              <radius>1.27</radius>
             </sphere>
           </geometry>
           <material>
@@ -779,11 +779,11 @@
           </material>
         </visual>
         <visual name="tree_05_trunk">
-          <pose relative_to="trees_link">-8.0800 9.0000 1.9450 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.9300 12.7100 2.4350 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.21</radius>
-              <length>3.89</length>
+              <radius>0.23</radius>
+              <length>4.87</length>
             </cylinder>
           </geometry>
           <material>
@@ -793,59 +793,59 @@
           </material>
         </visual>
         <collision name="tree_05_col">
-          <pose relative_to="trees_link">-8.08 9.00 1.95 0 0 0</pose>
+          <pose relative_to="trees_link">-6.93 12.71 2.44 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.21</radius>
-              <length>3.89</length>
+              <radius>0.23</radius>
+              <length>4.87</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_05_can_a">
-          <pose relative_to="trees_link">-8.0800 9.0000 3.8900 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.9300 12.7100 4.8700 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.90</radius>
+              <radius>1.67</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_05_can_b">
-          <pose relative_to="trees_link">-7.2820 8.5250 4.5550 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.2286 12.2925 5.4545 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.37</radius>
+              <radius>1.20</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.106 0.389 0.133 1.000</ambient>
-            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_05_can_c">
-          <pose relative_to="trees_link">-8.8020 9.6080 3.5480 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-7.5646 13.2444 4.5694 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.22</radius>
+              <radius>1.07</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_06_trunk">
-          <pose relative_to="trees_link">7.8100 6.3900 2.2750 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-7.3400 -5.4000 2.1650 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>4.55</length>
+              <radius>0.19</radius>
+              <length>4.33</length>
             </cylinder>
           </geometry>
           <material>
@@ -855,59 +855,59 @@
           </material>
         </visual>
         <collision name="tree_06_col">
-          <pose relative_to="trees_link">7.81 6.39 2.27 0 0 0</pose>
+          <pose relative_to="trees_link">-7.34 -5.40 2.17 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>4.55</length>
+              <radius>0.19</radius>
+              <length>4.33</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_06_can_a">
-          <pose relative_to="trees_link">7.8100 6.3900 4.5500 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-7.3400 -5.4000 4.3300 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.30</radius>
+              <radius>1.48</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_06_can_b">
-          <pose relative_to="trees_link">8.3560 6.0650 5.0050 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-6.7184 -5.7700 4.8480 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.94</radius>
+              <radius>1.07</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.062 0.265 0.088 1.000</ambient>
-            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_06_can_c">
-          <pose relative_to="trees_link">7.3160 6.8060 4.3160 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-7.9024 -4.9264 4.0636 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.83</radius>
+              <radius>0.95</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_07_trunk">
-          <pose relative_to="trees_link">-1.9900 -10.2800 2.3200 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">6.8900 15.5300 2.1600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.2</radius>
-              <length>4.64</length>
+              <radius>0.17</radius>
+              <length>4.32</length>
             </cylinder>
           </geometry>
           <material>
@@ -917,59 +917,59 @@
           </material>
         </visual>
         <collision name="tree_07_col">
-          <pose relative_to="trees_link">-1.99 -10.28 2.32 0 0 0</pose>
+          <pose relative_to="trees_link">6.89 15.53 2.16 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.2</radius>
-              <length>4.64</length>
+              <radius>0.17</radius>
+              <length>4.32</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_07_can_a">
-          <pose relative_to="trees_link">-1.9900 -10.2800 4.6400 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">6.8900 15.5300 4.3200 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.20</radius>
+              <radius>1.63</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_07_can_b">
-          <pose relative_to="trees_link">-1.4860 -10.5800 5.0600 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">7.5746 15.1225 4.8905 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.86</radius>
+              <radius>1.17</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_07_can_c">
-          <pose relative_to="trees_link">-2.4460 -9.8960 4.4240 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">6.2706 16.0516 4.0266 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.77</radius>
+              <radius>1.04</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
         <visual name="tree_08_trunk">
-          <pose relative_to="trees_link">9.4400 -6.7500 2.4950 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">5.7700 -5.4600 2.1700 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.17</radius>
-              <length>4.99</length>
+              <radius>0.28</radius>
+              <length>4.34</length>
             </cylinder>
           </geometry>
           <material>
@@ -979,19 +979,19 @@
           </material>
         </visual>
         <collision name="tree_08_col">
-          <pose relative_to="trees_link">9.44 -6.75 2.50 0 0 0</pose>
+          <pose relative_to="trees_link">5.77 -5.46 2.17 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.17</radius>
-              <length>4.99</length>
+              <radius>0.28</radius>
+              <length>4.34</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_08_can_a">
-          <pose relative_to="trees_link">9.4400 -6.7500 4.9900 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">5.7700 -5.4600 4.3400 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.66</radius>
+              <radius>1.65</radius>
             </sphere>
           </geometry>
           <material>
@@ -1001,10 +1001,10 @@
           </material>
         </visual>
         <visual name="tree_08_can_b">
-          <pose relative_to="trees_link">10.1372 -7.1650 5.5710 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">6.4630 -5.8725 4.9175 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.20</radius>
+              <radius>1.19</radius>
             </sphere>
           </geometry>
           <material>
@@ -1014,7 +1014,7 @@
           </material>
         </visual>
         <visual name="tree_08_can_c">
-          <pose relative_to="trees_link">8.8092 -6.2188 4.6912 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">5.1430 -4.9320 4.0430 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.06</radius>
@@ -1027,11 +1027,11 @@
           </material>
         </visual>
         <visual name="tree_09_trunk">
-          <pose relative_to="trees_link">7.7200 9.6800 1.5700 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-3.1500 19.1000 1.4400 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>3.14</length>
+              <radius>0.19</radius>
+              <length>2.88</length>
             </cylinder>
           </geometry>
           <material>
@@ -1041,19 +1041,19 @@
           </material>
         </visual>
         <collision name="tree_09_col">
-          <pose relative_to="trees_link">7.72 9.68 1.57 0 0 0</pose>
+          <pose relative_to="trees_link">-3.15 19.10 1.44 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>3.14</length>
+              <radius>0.19</radius>
+              <length>2.88</length>
             </cylinder>
           </geometry>
         </collision>
         <visual name="tree_09_can_a">
-          <pose relative_to="trees_link">7.7200 9.6800 3.1400 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-3.1500 19.1000 2.8800 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.82</radius>
+              <radius>1.43</radius>
             </sphere>
           </geometry>
           <material>
@@ -1063,10 +1063,10 @@
           </material>
         </visual>
         <visual name="tree_09_can_b">
-          <pose relative_to="trees_link">8.4844 9.2250 3.7770 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-2.5494 18.7425 3.3805 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.31</radius>
+              <radius>1.03</radius>
             </sphere>
           </geometry>
           <material>
@@ -1076,999 +1076,7 @@
           </material>
         </visual>
         <visual name="tree_09_can_c">
-          <pose relative_to="trees_link">7.0284 10.2624 2.8124 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.16</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_10_trunk">
-          <pose relative_to="trees_link">6.1200 -7.2100 1.5650 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.28</radius>
-              <length>3.13</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_10_col">
-          <pose relative_to="trees_link">6.12 -7.21 1.56 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.28</radius>
-              <length>3.13</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_10_can_a">
-          <pose relative_to="trees_link">6.1200 -7.2100 3.1300 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.59</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_10_can_b">
-          <pose relative_to="trees_link">6.7878 -7.6075 3.6865 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.14</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_10_can_c">
-          <pose relative_to="trees_link">5.5158 -6.7012 2.8438 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.02</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_11_trunk">
-          <pose relative_to="trees_link">-6.9700 -9.9600 2.2150 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>4.43</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_11_col">
-          <pose relative_to="trees_link">-6.97 -9.96 2.21 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>4.43</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_11_can_a">
-          <pose relative_to="trees_link">-6.9700 -9.9600 4.4300 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.69</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_11_can_b">
-          <pose relative_to="trees_link">-6.2602 -10.3825 5.0215 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.22</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.062 0.265 0.088 1.000</ambient>
-            <diffuse>0.083 0.354 0.118 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_11_can_c">
-          <pose relative_to="trees_link">-7.6122 -9.4192 4.1258 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.08</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_12_trunk">
-          <pose relative_to="trees_link">-7.5000 0.1800 2.5650 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>5.13</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_12_col">
-          <pose relative_to="trees_link">-7.50 0.18 2.56 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>5.13</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_12_can_a">
-          <pose relative_to="trees_link">-7.5000 0.1800 5.1300 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.92</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_12_can_b">
-          <pose relative_to="trees_link">-6.6936 -0.3000 5.8020 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.38</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_12_can_c">
-          <pose relative_to="trees_link">-8.2296 0.7944 4.7844 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.23</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_13_trunk">
-          <pose relative_to="trees_link">-7.8200 -6.8500 2.3000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.27</radius>
-              <length>4.6</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_13_col">
-          <pose relative_to="trees_link">-7.82 -6.85 2.30 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.27</radius>
-              <length>4.6</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_13_can_a">
-          <pose relative_to="trees_link">-7.8200 -6.8500 4.6000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.84</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_13_can_b">
-          <pose relative_to="trees_link">-7.0472 -7.3100 5.2440 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.32</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_13_can_c">
-          <pose relative_to="trees_link">-8.5192 -6.2612 4.2688 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.18</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_14_trunk">
-          <pose relative_to="trees_link">1.0300 -12.2500 1.6150 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>3.23</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_14_col">
-          <pose relative_to="trees_link">1.03 -12.25 1.61 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>3.23</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_14_can_a">
-          <pose relative_to="trees_link">1.0300 -12.2500 3.2300 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.97</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_14_can_b">
-          <pose relative_to="trees_link">1.8574 -12.7425 3.9195 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.42</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_14_can_c">
-          <pose relative_to="trees_link">0.2814 -11.6196 2.8754 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.26</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_15_trunk">
-          <pose relative_to="trees_link">11.9500 0.5800 1.8500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>3.7</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_15_col">
-          <pose relative_to="trees_link">11.95 0.58 1.85 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>3.7</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_15_can_a">
-          <pose relative_to="trees_link">11.9500 0.5800 3.7000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.30</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_15_can_b">
-          <pose relative_to="trees_link">12.4960 0.2550 4.1550 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.94</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_15_can_c">
-          <pose relative_to="trees_link">11.4560 0.9960 3.4660 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.83</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_16_trunk">
-          <pose relative_to="trees_link">-4.6600 12.5200 1.6900 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.19</radius>
-              <length>3.38</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_16_col">
-          <pose relative_to="trees_link">-4.66 12.52 1.69 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.19</radius>
-              <length>3.38</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_16_can_a">
-          <pose relative_to="trees_link">-4.6600 12.5200 3.3800 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.66</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_16_can_b">
-          <pose relative_to="trees_link">-3.9628 12.1050 3.9610 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.20</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_16_can_c">
-          <pose relative_to="trees_link">-5.2908 13.0512 3.0812 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.06</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_17_trunk">
-          <pose relative_to="trees_link">-0.3000 4.4600 1.5550 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.25</radius>
-              <length>3.11</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_17_col">
-          <pose relative_to="trees_link">-0.30 4.46 1.55 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.25</radius>
-              <length>3.11</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_17_can_a">
-          <pose relative_to="trees_link">-0.3000 4.4600 3.1100 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.58</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_17_can_b">
-          <pose relative_to="trees_link">0.3636 4.0650 3.6630 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.14</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.106 0.389 0.133 1.000</ambient>
-            <diffuse>0.142 0.519 0.177 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_17_can_c">
-          <pose relative_to="trees_link">-0.9004 4.9656 2.8256 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.01</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_18_trunk">
-          <pose relative_to="trees_link">11.6100 5.5600 2.3400 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>4.68</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_18_col">
-          <pose relative_to="trees_link">11.61 5.56 2.34 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>4.68</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_18_can_a">
-          <pose relative_to="trees_link">11.6100 5.5600 4.6800 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.88</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_18_can_b">
-          <pose relative_to="trees_link">12.3996 5.0900 5.3380 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.35</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.106 0.389 0.133 1.000</ambient>
-            <diffuse>0.142 0.519 0.177 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_18_can_c">
-          <pose relative_to="trees_link">10.8956 6.1616 4.3416 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.20</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_19_trunk">
-          <pose relative_to="trees_link">6.1500 8.0600 2.2750 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.17</radius>
-              <length>4.55</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_19_col">
-          <pose relative_to="trees_link">6.15 8.06 2.27 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.17</radius>
-              <length>4.55</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_19_can_a">
-          <pose relative_to="trees_link">6.1500 8.0600 4.5500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.87</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_19_can_b">
-          <pose relative_to="trees_link">6.9354 7.5925 5.2045 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.35</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_19_can_c">
-          <pose relative_to="trees_link">5.4394 8.6584 4.2134 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.20</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_20_trunk">
-          <pose relative_to="trees_link">7.1900 -3.8400 1.7000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.19</radius>
-              <length>3.4</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_20_col">
-          <pose relative_to="trees_link">7.19 -3.84 1.70 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.19</radius>
-              <length>3.4</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_20_can_a">
-          <pose relative_to="trees_link">7.1900 -3.8400 3.4000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.98</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_20_can_b">
-          <pose relative_to="trees_link">8.0216 -4.3350 4.0930 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.43</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.062 0.265 0.088 1.000</ambient>
-            <diffuse>0.083 0.354 0.118 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_20_can_c">
-          <pose relative_to="trees_link">6.4376 -3.2064 3.0436 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.27</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_21_trunk">
-          <pose relative_to="trees_link">-5.5900 6.3700 1.6000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.27</radius>
-              <length>3.2</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_21_col">
-          <pose relative_to="trees_link">-5.59 6.37 1.60 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.27</radius>
-              <length>3.2</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_21_can_a">
-          <pose relative_to="trees_link">-5.5900 6.3700 3.2000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.15</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_21_can_b">
-          <pose relative_to="trees_link">-5.1070 6.0825 3.6025 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.83</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.062 0.265 0.088 1.000</ambient>
-            <diffuse>0.083 0.354 0.118 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_21_can_c">
-          <pose relative_to="trees_link">-6.0270 6.7380 2.9930 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.74</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.053 0.225 0.075 1.000</ambient>
-            <diffuse>0.070 0.300 0.100 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_22_trunk">
-          <pose relative_to="trees_link">-13.0800 0.3800 2.2600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.23</radius>
-              <length>4.52</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_22_col">
-          <pose relative_to="trees_link">-13.08 0.38 2.26 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.23</radius>
-              <length>4.52</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_22_can_a">
-          <pose relative_to="trees_link">-13.0800 0.3800 4.5200 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.29</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_22_can_b">
-          <pose relative_to="trees_link">-12.5382 0.0575 4.9715 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.93</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_22_can_c">
-          <pose relative_to="trees_link">-13.5702 0.7928 4.2878 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.83</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_23_trunk">
-          <pose relative_to="trees_link">-7.3700 4.0900 1.4700 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>2.94</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_23_col">
-          <pose relative_to="trees_link">-7.37 4.09 1.47 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.22</radius>
-              <length>2.94</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_23_can_a">
-          <pose relative_to="trees_link">-7.3700 4.0900 2.9400 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.61</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_23_can_b">
-          <pose relative_to="trees_link">-6.6938 3.6875 3.5035 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.16</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.106 0.389 0.133 1.000</ambient>
-            <diffuse>0.142 0.519 0.177 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_23_can_c">
-          <pose relative_to="trees_link">-7.9818 4.6052 2.6502 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.03</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_24_trunk">
-          <pose relative_to="trees_link">-4.0600 -1.8500 1.8850 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.26</radius>
-              <length>3.77</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_24_col">
-          <pose relative_to="trees_link">-4.06 -1.85 1.89 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.26</radius>
-              <length>3.77</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_24_can_a">
-          <pose relative_to="trees_link">-4.0600 -1.8500 3.7700 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>2.00</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_24_can_b">
-          <pose relative_to="trees_link">-3.2200 -2.3500 4.4700 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.44</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.106 0.389 0.133 1.000</ambient>
-            <diffuse>0.142 0.519 0.177 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_24_can_c">
-          <pose relative_to="trees_link">-4.8200 -1.2100 3.4100 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.28</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.090 0.330 0.112 1.000</ambient>
-            <diffuse>0.120 0.440 0.150 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_25_trunk">
-          <pose relative_to="trees_link">3.7600 -8.4900 2.2050 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.19</radius>
-              <length>4.41</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_25_col">
-          <pose relative_to="trees_link">3.76 -8.49 2.21 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.19</radius>
-              <length>4.41</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_25_can_a">
-          <pose relative_to="trees_link">3.7600 -8.4900 4.4100 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.43</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_25_can_b">
-          <pose relative_to="trees_link">4.3606 -8.8475 4.9105 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.03</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_25_can_c">
-          <pose relative_to="trees_link">3.2166 -8.0324 4.1526 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">-3.6934 19.5576 2.6226 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>0.92</radius>
@@ -2080,12 +1088,12 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_26_trunk">
-          <pose relative_to="trees_link">8.4100 -9.0100 2.4000 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_10_trunk">
+          <pose relative_to="trees_link">-5.3900 3.2800 2.2600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>4.8</length>
+              <radius>0.23</radius>
+              <length>4.52</length>
             </cylinder>
           </geometry>
           <material>
@@ -2094,20 +1102,144 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_26_col">
-          <pose relative_to="trees_link">8.41 -9.01 2.40 0 0 0</pose>
+        <collision name="tree_10_col">
+          <pose relative_to="trees_link">-5.39 3.28 2.26 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>4.8</length>
+              <radius>0.23</radius>
+              <length>4.52</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_26_can_a">
-          <pose relative_to="trees_link">8.4100 -9.0100 4.8000 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_10_can_a">
+          <pose relative_to="trees_link">-5.3900 3.2800 4.5200 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.78</radius>
+              <radius>1.34</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_10_can_b">
+          <pose relative_to="trees_link">-4.8272 2.9450 4.9890 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.96</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_10_can_c">
+          <pose relative_to="trees_link">-5.8992 3.7088 4.2788 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.86</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_11_trunk">
+          <pose relative_to="trees_link">1.2100 -12.8500 2.0750 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>4.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_11_col">
+          <pose relative_to="trees_link">1.21 -12.85 2.08 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>4.15</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_11_can_a">
+          <pose relative_to="trees_link">1.2100 -12.8500 4.1500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.39</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_11_can_b">
+          <pose relative_to="trees_link">1.7938 -13.1975 4.6365 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.00</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_11_can_c">
+          <pose relative_to="trees_link">0.6818 -12.4052 3.8998 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.89</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_12_trunk">
+          <pose relative_to="trees_link">16.3600 -11.9800 2.5950 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>5.19</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_12_col">
+          <pose relative_to="trees_link">16.36 -11.98 2.60 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>5.19</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_12_can_a">
+          <pose relative_to="trees_link">16.3600 -11.9800 5.1900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.61</radius>
             </sphere>
           </geometry>
           <material>
@@ -2116,11 +1248,11 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_26_can_b">
-          <pose relative_to="trees_link">9.1576 -9.4550 5.4230 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_12_can_b">
+          <pose relative_to="trees_link">17.0362 -12.3825 5.7535 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.28</radius>
+              <radius>1.16</radius>
             </sphere>
           </geometry>
           <material>
@@ -2129,11 +1261,11 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_26_can_c">
-          <pose relative_to="trees_link">7.7336 -8.4404 4.4796 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_12_can_c">
+          <pose relative_to="trees_link">15.7482 -11.4648 4.9002 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.14</radius>
+              <radius>1.03</radius>
             </sphere>
           </geometry>
           <material>
@@ -2142,12 +1274,12 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_27_trunk">
-          <pose relative_to="trees_link">9.6800 3.4600 1.5250 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_13_trunk">
+          <pose relative_to="trees_link">-11.5000 13.7100 1.5900 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.27</radius>
-              <length>3.05</length>
+              <radius>0.18</radius>
+              <length>3.18</length>
             </cylinder>
           </geometry>
           <material>
@@ -2156,20 +1288,82 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_27_col">
-          <pose relative_to="trees_link">9.68 3.46 1.52 0 0 0</pose>
+        <collision name="tree_13_col">
+          <pose relative_to="trees_link">-11.50 13.71 1.59 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.27</radius>
-              <length>3.05</length>
+              <radius>0.18</radius>
+              <length>3.18</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_27_can_a">
-          <pose relative_to="trees_link">9.6800 3.4600 3.0500 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_13_can_a">
+          <pose relative_to="trees_link">-11.5000 13.7100 3.1800 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.94</radius>
+              <radius>1.76</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_13_can_b">
+          <pose relative_to="trees_link">-10.7608 13.2700 3.7960 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.27</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_13_can_c">
+          <pose relative_to="trees_link">-12.1688 14.2732 2.8632 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.13</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_14_trunk">
+          <pose relative_to="trees_link">-13.5600 5.1300 1.5350 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>3.07</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_14_col">
+          <pose relative_to="trees_link">-13.56 5.13 1.53 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>3.07</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_14_can_a">
+          <pose relative_to="trees_link">-13.5600 5.1300 3.0700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.95</radius>
             </sphere>
           </geometry>
           <material>
@@ -2178,8 +1372,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_27_can_b">
-          <pose relative_to="trees_link">10.4948 2.9750 3.7290 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_14_can_b">
+          <pose relative_to="trees_link">-12.7410 4.6425 3.7525 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.40</radius>
@@ -2191,273 +1385,25 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_27_can_c">
-          <pose relative_to="trees_link">8.9428 4.0808 2.7008 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.24</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_28_trunk">
-          <pose relative_to="trees_link">1.2800 -9.0800 2.2600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.23</radius>
-              <length>4.52</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_28_col">
-          <pose relative_to="trees_link">1.28 -9.08 2.26 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.23</radius>
-              <length>4.52</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_28_can_a">
-          <pose relative_to="trees_link">1.2800 -9.0800 4.5200 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.33</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_28_can_b">
-          <pose relative_to="trees_link">1.8386 -9.4125 4.9855 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.96</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_28_can_c">
-          <pose relative_to="trees_link">0.7746 -8.6544 4.2806 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.85</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_29_trunk">
-          <pose relative_to="trees_link">-4.7600 8.7400 1.8000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.17</radius>
-              <length>3.6</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_29_col">
-          <pose relative_to="trees_link">-4.76 8.74 1.80 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.17</radius>
-              <length>3.6</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_29_can_a">
-          <pose relative_to="trees_link">-4.7600 8.7400 3.6000 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.27</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_29_can_b">
-          <pose relative_to="trees_link">-4.2266 8.4225 4.0445 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.91</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_29_can_c">
-          <pose relative_to="trees_link">-5.2426 9.1464 3.3714 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.81</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_30_trunk">
-          <pose relative_to="trees_link">-4.6000 1.6500 1.5800 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.24</radius>
-              <length>3.16</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_30_col">
-          <pose relative_to="trees_link">-4.60 1.65 1.58 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.24</radius>
-              <length>3.16</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_30_can_a">
-          <pose relative_to="trees_link">-4.6000 1.6500 3.1600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.18</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_30_can_b">
-          <pose relative_to="trees_link">-4.1044 1.3550 3.5730 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.85</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_30_can_c">
-          <pose relative_to="trees_link">-5.0484 2.0276 2.9476 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.76</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_31_trunk">
-          <pose relative_to="trees_link">-5.6500 -7.5800 1.7700 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>3.54</length>
-            </cylinder>
-          </geometry>
-          <material>
-            <ambient>0.225 0.150 0.090 1.000</ambient>
-            <diffuse>0.300 0.200 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <collision name="tree_31_col">
-          <pose relative_to="trees_link">-5.65 -7.58 1.77 0 0 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.18</radius>
-              <length>3.54</length>
-            </cylinder>
-          </geometry>
-        </collision>
-        <visual name="tree_31_can_a">
-          <pose relative_to="trees_link">-5.6500 -7.5800 3.5400 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.96</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_31_can_b">
-          <pose relative_to="trees_link">-4.8268 -8.0700 4.2260 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>1.41</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.071 0.319 0.106 1.000</ambient>
-            <diffuse>0.094 0.425 0.142 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="tree_31_can_c">
-          <pose relative_to="trees_link">-6.3948 -6.9528 3.1872 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_14_can_c">
+          <pose relative_to="trees_link">-14.3010 5.7540 2.7190 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.25</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.060 0.270 0.090 1.000</ambient>
-            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_32_trunk">
-          <pose relative_to="trees_link">5.6200 5.3200 2.5150 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_15_trunk">
+          <pose relative_to="trees_link">9.7200 -15.2800 1.5900 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>5.03</length>
+              <radius>0.2</radius>
+              <length>3.18</length>
             </cylinder>
           </geometry>
           <material>
@@ -2466,20 +1412,82 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_32_col">
-          <pose relative_to="trees_link">5.62 5.32 2.52 0 0 0</pose>
+        <collision name="tree_15_col">
+          <pose relative_to="trees_link">9.72 -15.28 1.59 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.18</radius>
-              <length>5.03</length>
+              <radius>0.2</radius>
+              <length>3.18</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_32_can_a">
-          <pose relative_to="trees_link">5.6200 5.3200 5.0300 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_15_can_a">
+          <pose relative_to="trees_link">9.7200 -15.2800 3.1800 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.93</radius>
+              <radius>1.15</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_15_can_b">
+          <pose relative_to="trees_link">10.2030 -15.5675 3.5825 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.83</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_15_can_c">
+          <pose relative_to="trees_link">9.2830 -14.9120 2.9730 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.74</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_16_trunk">
+          <pose relative_to="trees_link">-1.6200 21.4700 1.5300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.22</radius>
+              <length>3.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_16_col">
+          <pose relative_to="trees_link">-1.62 21.47 1.53 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.22</radius>
+              <length>3.06</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_16_can_a">
+          <pose relative_to="trees_link">-1.6200 21.4700 3.0600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.71</radius>
             </sphere>
           </geometry>
           <material>
@@ -2488,11 +1496,11 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_32_can_b">
-          <pose relative_to="trees_link">6.4306 4.8375 5.7055 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_16_can_b">
+          <pose relative_to="trees_link">-0.9018 21.0425 3.6585 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.39</radius>
+              <radius>1.23</radius>
             </sphere>
           </geometry>
           <material>
@@ -2501,11 +1509,11 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_32_can_c">
-          <pose relative_to="trees_link">4.8866 5.9376 4.6826 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_16_can_c">
+          <pose relative_to="trees_link">-2.2698 22.0172 2.7522 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.24</radius>
+              <radius>1.09</radius>
             </sphere>
           </geometry>
           <material>
@@ -2514,12 +1522,12 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_33_trunk">
-          <pose relative_to="trees_link">-12.2000 -1.9200 1.8000 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_17_trunk">
+          <pose relative_to="trees_link">-0.6100 7.7400 2.3350 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.25</radius>
-              <length>3.6</length>
+              <radius>0.22</radius>
+              <length>4.67</length>
             </cylinder>
           </geometry>
           <material>
@@ -2528,20 +1536,144 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_33_col">
-          <pose relative_to="trees_link">-12.20 -1.92 1.80 0 0 0</pose>
+        <collision name="tree_17_col">
+          <pose relative_to="trees_link">-0.61 7.74 2.33 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.25</radius>
-              <length>3.6</length>
+              <radius>0.22</radius>
+              <length>4.67</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_33_can_a">
-          <pose relative_to="trees_link">-12.2000 -1.9200 3.6000 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_17_can_a">
+          <pose relative_to="trees_link">-0.6100 7.7400 4.6700 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.99</radius>
+              <radius>1.63</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_17_can_b">
+          <pose relative_to="trees_link">0.0746 7.3325 5.2405 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.17</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_17_can_c">
+          <pose relative_to="trees_link">-1.2294 8.2616 4.3766 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_18_trunk">
+          <pose relative_to="trees_link">-7.6000 20.3800 1.6900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>3.38</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_18_col">
+          <pose relative_to="trees_link">-7.60 20.38 1.69 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>3.38</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_18_can_a">
+          <pose relative_to="trees_link">-7.6000 20.3800 3.3800 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.66</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_18_can_b">
+          <pose relative_to="trees_link">-6.9028 19.9650 3.9610 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.20</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_18_can_c">
+          <pose relative_to="trees_link">-8.2308 20.9112 3.0812 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.06</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_19_trunk">
+          <pose relative_to="trees_link">6.6100 -0.5800 2.3150 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.17</radius>
+              <length>4.63</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_19_col">
+          <pose relative_to="trees_link">6.61 -0.58 2.31 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.17</radius>
+              <length>4.63</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_19_can_a">
+          <pose relative_to="trees_link">6.6100 -0.5800 4.6300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.84</radius>
             </sphere>
           </geometry>
           <material>
@@ -2550,8 +1682,442 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_33_can_b">
-          <pose relative_to="trees_link">-11.3642 -2.4175 4.2965 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_19_can_b">
+          <pose relative_to="trees_link">7.3828 -1.0400 5.2740 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.32</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_19_can_c">
+          <pose relative_to="trees_link">5.9108 0.0088 4.2988 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.18</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_20_trunk">
+          <pose relative_to="trees_link">3.8700 16.3400 2.2050 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.21</radius>
+              <length>4.41</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_20_col">
+          <pose relative_to="trees_link">3.87 16.34 2.21 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.21</radius>
+              <length>4.41</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_20_can_a">
+          <pose relative_to="trees_link">3.8700 16.3400 4.4100 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.49</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_20_can_b">
+          <pose relative_to="trees_link">4.4958 15.9675 4.9315 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.07</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_20_can_c">
+          <pose relative_to="trees_link">3.3038 16.8168 4.1418 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.95</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_21_trunk">
+          <pose relative_to="trees_link">4.3400 4.6900 2.4850 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>4.97</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_21_col">
+          <pose relative_to="trees_link">4.34 4.69 2.48 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>4.97</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_21_can_a">
+          <pose relative_to="trees_link">4.3400 4.6900 4.9700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.92</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_21_can_b">
+          <pose relative_to="trees_link">5.1464 4.2100 5.6420 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.38</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_21_can_c">
+          <pose relative_to="trees_link">3.6104 5.3044 4.6244 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.23</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_22_trunk">
+          <pose relative_to="trees_link">-0.6500 -14.8700 1.8900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.22</radius>
+              <length>3.78</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_22_col">
+          <pose relative_to="trees_link">-0.65 -14.87 1.89 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.22</radius>
+              <length>3.78</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_22_can_a">
+          <pose relative_to="trees_link">-0.6500 -14.8700 3.7800 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.23</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_22_can_b">
+          <pose relative_to="trees_link">-0.1334 -15.1775 4.2105 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.89</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_22_can_c">
+          <pose relative_to="trees_link">-1.1174 -14.4764 3.5586 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.79</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_23_trunk">
+          <pose relative_to="trees_link">9.4600 -5.9100 1.4650 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.26</radius>
+              <length>2.93</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_23_col">
+          <pose relative_to="trees_link">9.46 -5.91 1.47 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.26</radius>
+              <length>2.93</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_23_can_a">
+          <pose relative_to="trees_link">9.4600 -5.9100 2.9300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.74</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_23_can_b">
+          <pose relative_to="trees_link">10.1908 -6.3450 3.5390 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.25</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_23_can_c">
+          <pose relative_to="trees_link">8.7988 -5.3532 2.6168 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.11</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_24_trunk">
+          <pose relative_to="trees_link">-14.4200 -11.8200 2.0450 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.18</radius>
+              <length>4.09</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_24_col">
+          <pose relative_to="trees_link">-14.42 -11.82 2.04 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.18</radius>
+              <length>4.09</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_24_can_a">
+          <pose relative_to="trees_link">-14.4200 -11.8200 4.0900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.28</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_24_can_b">
+          <pose relative_to="trees_link">-13.8824 -12.1400 4.5380 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.92</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_24_can_c">
+          <pose relative_to="trees_link">-14.9064 -11.4104 3.8596 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.82</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_25_trunk">
+          <pose relative_to="trees_link">-0.0100 -9.8800 1.9300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.27</radius>
+              <length>3.86</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_25_col">
+          <pose relative_to="trees_link">-0.01 -9.88 1.93 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.27</radius>
+              <length>3.86</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_25_can_a">
+          <pose relative_to="trees_link">-0.0100 -9.8800 3.8600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.93</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_25_can_b">
+          <pose relative_to="trees_link">0.8006 -10.3625 4.5355 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.39</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_25_can_c">
+          <pose relative_to="trees_link">-0.7434 -9.2624 3.5126 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_26_trunk">
+          <pose relative_to="trees_link">-6.0500 0.0300 2.5650 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.26</radius>
+              <length>5.13</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_26_col">
+          <pose relative_to="trees_link">-6.05 0.03 2.56 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.26</radius>
+              <length>5.13</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_26_can_a">
+          <pose relative_to="trees_link">-6.0500 0.0300 5.1300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.98</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_26_can_b">
+          <pose relative_to="trees_link">-5.2184 -0.4650 5.8230 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.43</radius>
@@ -2563,8 +2129,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_33_can_c">
-          <pose relative_to="trees_link">-12.9562 -1.2832 3.2418 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_26_can_c">
+          <pose relative_to="trees_link">-6.8024 0.6636 4.7736 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.27</radius>
@@ -2576,8 +2142,814 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
+        <visual name="tree_27_trunk">
+          <pose relative_to="trees_link">2.0700 -21.6500 1.9450 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.89</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_27_col">
+          <pose relative_to="trees_link">2.07 -21.65 1.95 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.89</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_27_can_a">
+          <pose relative_to="trees_link">2.0700 -21.6500 3.8900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.53</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_27_can_b">
+          <pose relative_to="trees_link">2.7126 -22.0325 4.4255 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.10</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_27_can_c">
+          <pose relative_to="trees_link">1.4886 -21.1604 3.6146 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.98</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_28_trunk">
+          <pose relative_to="trees_link">2.2600 -7.4700 2.0950 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.28</radius>
+              <length>4.19</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_28_col">
+          <pose relative_to="trees_link">2.26 -7.47 2.10 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.28</radius>
+              <length>4.19</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_28_can_a">
+          <pose relative_to="trees_link">2.2600 -7.4700 4.1900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.64</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_28_can_b">
+          <pose relative_to="trees_link">2.9488 -7.8800 4.7640 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.18</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_28_can_c">
+          <pose relative_to="trees_link">1.6368 -6.9452 3.8948 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.05</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_29_trunk">
+          <pose relative_to="trees_link">-0.4800 -20.1500 2.1450 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>4.29</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_29_col">
+          <pose relative_to="trees_link">-0.48 -20.15 2.15 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>4.29</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_29_can_a">
+          <pose relative_to="trees_link">-0.4800 -20.1500 4.2900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.53</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_29_can_b">
+          <pose relative_to="trees_link">0.1626 -20.5325 4.8255 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.10</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_29_can_c">
+          <pose relative_to="trees_link">-1.0614 -19.6604 4.0146 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.98</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_30_trunk">
+          <pose relative_to="trees_link">-5.9300 -20.0500 1.6850 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.37</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_30_col">
+          <pose relative_to="trees_link">-5.93 -20.05 1.69 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.37</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_30_can_a">
+          <pose relative_to="trees_link">-5.9300 -20.0500 3.3700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.51</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_30_can_b">
+          <pose relative_to="trees_link">-5.2958 -20.4275 3.8985 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.09</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_30_can_c">
+          <pose relative_to="trees_link">-6.5038 -19.5668 3.0982 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.97</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_31_trunk">
+          <pose relative_to="trees_link">-20.8800 -1.2200 2.0750 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>4.15</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_31_col">
+          <pose relative_to="trees_link">-20.88 -1.22 2.08 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>4.15</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_31_can_a">
+          <pose relative_to="trees_link">-20.8800 -1.2200 4.1500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_31_can_b">
+          <pose relative_to="trees_link">-20.3592 -1.5300 4.5840 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.89</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_31_can_c">
+          <pose relative_to="trees_link">-21.3512 -0.8232 3.9268 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.79</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_32_trunk">
+          <pose relative_to="trees_link">-9.2200 -10.1300 1.4850 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.2</radius>
+              <length>2.97</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_32_col">
+          <pose relative_to="trees_link">-9.22 -10.13 1.49 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.2</radius>
+              <length>2.97</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_32_can_a">
+          <pose relative_to="trees_link">-9.2200 -10.1300 2.9700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.37</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_32_can_b">
+          <pose relative_to="trees_link">-8.6446 -10.4725 3.4495 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.99</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_32_can_c">
+          <pose relative_to="trees_link">-9.7406 -9.6916 2.7234 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.88</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_33_trunk">
+          <pose relative_to="trees_link">-3.9400 6.7900 2.1350 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>4.27</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_33_col">
+          <pose relative_to="trees_link">-3.94 6.79 2.13 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.24</radius>
+              <length>4.27</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_33_can_a">
+          <pose relative_to="trees_link">-3.9400 6.7900 4.2700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>2.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_33_can_b">
+          <pose relative_to="trees_link">-3.0832 6.2800 4.9840 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.47</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_33_can_c">
+          <pose relative_to="trees_link">-4.7152 7.4428 3.9028 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.31</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
         <visual name="tree_34_trunk">
-          <pose relative_to="trees_link">11.3600 -2.8900 2.3550 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="trees_link">15.4600 5.5200 1.5250 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.27</radius>
+              <length>3.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_34_col">
+          <pose relative_to="trees_link">15.46 5.52 1.52 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.27</radius>
+              <length>3.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_34_can_a">
+          <pose relative_to="trees_link">15.4600 5.5200 3.0500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.94</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_34_can_b">
+          <pose relative_to="trees_link">16.2748 5.0350 3.7290 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.40</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_34_can_c">
+          <pose relative_to="trees_link">14.7228 6.1408 2.7008 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.24</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_35_trunk">
+          <pose relative_to="trees_link">-11.5900 16.8000 1.9100 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.17</radius>
+              <length>3.82</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_35_col">
+          <pose relative_to="trees_link">-11.59 16.80 1.91 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.17</radius>
+              <length>3.82</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_35_can_a">
+          <pose relative_to="trees_link">-11.5900 16.8000 3.8200 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.40</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_35_can_b">
+          <pose relative_to="trees_link">-11.0020 16.4500 4.3100 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.01</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_35_can_c">
+          <pose relative_to="trees_link">-12.1220 17.2480 3.5680 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.90</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_36_trunk">
+          <pose relative_to="trees_link">-11.4200 -18.4000 2.2450 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.21</radius>
+              <length>4.49</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_36_col">
+          <pose relative_to="trees_link">-11.42 -18.40 2.25 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.21</radius>
+              <length>4.49</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_36_can_a">
+          <pose relative_to="trees_link">-11.4200 -18.4000 4.4900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.65</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_36_can_b">
+          <pose relative_to="trees_link">-10.7270 -18.8125 5.0675 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.19</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_36_can_c">
+          <pose relative_to="trees_link">-12.0470 -17.8720 4.1930 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.06</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_37_trunk">
+          <pose relative_to="trees_link">19.5600 5.7600 2.1000 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.26</radius>
+              <length>4.2</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_37_col">
+          <pose relative_to="trees_link">19.56 5.76 2.10 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.26</radius>
+              <length>4.2</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_37_can_a">
+          <pose relative_to="trees_link">19.5600 5.7600 4.2000 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.28</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_37_can_b">
+          <pose relative_to="trees_link">20.0976 5.4400 4.6480 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.92</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_37_can_c">
+          <pose relative_to="trees_link">19.0736 6.1696 3.9696 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.82</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_38_trunk">
+          <pose relative_to="trees_link">-20.5600 3.6300 1.8300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>3.66</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_38_col">
+          <pose relative_to="trees_link">-20.56 3.63 1.83 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>3.66</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_38_can_a">
+          <pose relative_to="trees_link">-20.5600 3.6300 3.6600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.76</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_38_can_b">
+          <pose relative_to="trees_link">-19.8208 3.1900 4.2760 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.27</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_38_can_c">
+          <pose relative_to="trees_link">-21.2288 4.1932 3.3432 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.13</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_39_trunk">
+          <pose relative_to="trees_link">-15.8900 8.0000 1.5950 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>3.19</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_39_col">
+          <pose relative_to="trees_link">-15.89 8.00 1.59 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>3.19</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_39_can_a">
+          <pose relative_to="trees_link">-15.8900 8.0000 3.1900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.87</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_39_can_b">
+          <pose relative_to="trees_link">-15.1046 7.5325 3.8445 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.35</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_39_can_c">
+          <pose relative_to="trees_link">-16.6006 8.5984 2.8534 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.20</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_40_trunk">
+          <pose relative_to="trees_link">18.3300 -4.6700 2.3550 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
               <radius>0.2</radius>
@@ -2590,8 +2962,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_34_col">
-          <pose relative_to="trees_link">11.36 -2.89 2.35 0 0 0</pose>
+        <collision name="tree_40_col">
+          <pose relative_to="trees_link">18.33 -4.67 2.35 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.2</radius>
@@ -2599,8 +2971,8 @@
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_34_can_a">
-          <pose relative_to="trees_link">11.3600 -2.8900 4.7100 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_40_can_a">
+          <pose relative_to="trees_link">18.3300 -4.6700 4.7100 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.35</radius>
@@ -2612,8 +2984,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_34_can_b">
-          <pose relative_to="trees_link">11.9270 -3.2275 5.1825 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_40_can_b">
+          <pose relative_to="trees_link">18.8970 -5.0075 5.1825 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>0.97</radius>
@@ -2625,8 +2997,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_34_can_c">
-          <pose relative_to="trees_link">10.8470 -2.4580 4.4670 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_40_can_c">
+          <pose relative_to="trees_link">17.8170 -4.2380 4.4670 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>0.86</radius>
@@ -2638,12 +3010,12 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_35_trunk">
-          <pose relative_to="trees_link">5.8500 -10.4600 2.4500 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_41_trunk">
+          <pose relative_to="trees_link">13.0800 -9.7000 1.4850 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.16</radius>
-              <length>4.9</length>
+              <radius>0.19</radius>
+              <length>2.97</length>
             </cylinder>
           </geometry>
           <material>
@@ -2652,17 +3024,513 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_35_col">
-          <pose relative_to="trees_link">5.85 -10.46 2.45 0 0 0</pose>
+        <collision name="tree_41_col">
+          <pose relative_to="trees_link">13.08 -9.70 1.49 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.16</radius>
-              <length>4.9</length>
+              <radius>0.19</radius>
+              <length>2.97</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_35_can_a">
-          <pose relative_to="trees_link">5.8500 -10.4600 4.9000 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_41_can_a">
+          <pose relative_to="trees_link">13.0800 -9.7000 2.9700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.85</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_41_can_b">
+          <pose relative_to="trees_link">13.8570 -10.1625 3.6175 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.33</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_41_can_c">
+          <pose relative_to="trees_link">12.3770 -9.1080 2.6370 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.18</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_42_trunk">
+          <pose relative_to="trees_link">6.7900 -16.0600 2.0150 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>4.03</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_42_col">
+          <pose relative_to="trees_link">6.79 -16.06 2.02 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>4.03</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_42_can_a">
+          <pose relative_to="trees_link">6.7900 -16.0600 4.0300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.50</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_42_can_b">
+          <pose relative_to="trees_link">7.4200 -16.4350 4.5550 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.08</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_42_can_c">
+          <pose relative_to="trees_link">6.2200 -15.5800 3.7600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.96</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_43_trunk">
+          <pose relative_to="trees_link">2.4300 9.1600 2.5100 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>5.02</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_43_col">
+          <pose relative_to="trees_link">2.43 9.16 2.51 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>5.02</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_43_can_a">
+          <pose relative_to="trees_link">2.4300 9.1600 5.0200 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.63</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_43_can_b">
+          <pose relative_to="trees_link">3.1146 8.7525 5.5905 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.17</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_43_can_c">
+          <pose relative_to="trees_link">1.8106 9.6816 4.7266 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.04</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_44_trunk">
+          <pose relative_to="trees_link">-6.0500 8.5500 1.7600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.52</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_44_col">
+          <pose relative_to="trees_link">-6.05 8.55 1.76 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.52</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_44_can_a">
+          <pose relative_to="trees_link">-6.0500 8.5500 3.5200 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.43</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_44_can_b">
+          <pose relative_to="trees_link">-5.4494 8.1925 4.0205 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.03</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_44_can_c">
+          <pose relative_to="trees_link">-6.5934 9.0076 3.2626 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.92</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_45_trunk">
+          <pose relative_to="trees_link">-8.1600 -15.7800 1.8850 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>3.77</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_45_col">
+          <pose relative_to="trees_link">-8.16 -15.78 1.89 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.23</radius>
+              <length>3.77</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_45_can_a">
+          <pose relative_to="trees_link">-8.1600 -15.7800 3.7700 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.90</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_45_can_b">
+          <pose relative_to="trees_link">-7.3620 -16.2550 4.4350 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.37</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_45_can_c">
+          <pose relative_to="trees_link">-8.8820 -15.1720 3.4280 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.22</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_46_trunk">
+          <pose relative_to="trees_link">-2.8200 -8.5200 1.6950 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>3.39</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_46_col">
+          <pose relative_to="trees_link">-2.82 -8.52 1.70 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.16</radius>
+              <length>3.39</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_46_can_a">
+          <pose relative_to="trees_link">-2.8200 -8.5200 3.3900 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.58</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_46_can_b">
+          <pose relative_to="trees_link">-2.1564 -8.9150 3.9430 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.14</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.071 0.319 0.106 1.000</ambient>
+            <diffuse>0.094 0.425 0.142 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_46_can_c">
+          <pose relative_to="trees_link">-3.4204 -8.0144 3.1056 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.01</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.060 0.270 0.090 1.000</ambient>
+            <diffuse>0.080 0.360 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_47_trunk">
+          <pose relative_to="trees_link">5.9900 -13.3000 1.9300 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.86</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_47_col">
+          <pose relative_to="trees_link">5.99 -13.30 1.93 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>3.86</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_47_can_a">
+          <pose relative_to="trees_link">5.9900 -13.3000 3.8600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.88</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_47_can_b">
+          <pose relative_to="trees_link">6.7796 -13.7700 4.5180 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.35</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.062 0.265 0.088 1.000</ambient>
+            <diffuse>0.083 0.354 0.118 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_47_can_c">
+          <pose relative_to="trees_link">5.2756 -12.6984 3.5216 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.20</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.053 0.225 0.075 1.000</ambient>
+            <diffuse>0.070 0.300 0.100 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_48_trunk">
+          <pose relative_to="trees_link">0.8100 20.2600 1.7100 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.22</radius>
+              <length>3.42</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_48_col">
+          <pose relative_to="trees_link">0.81 20.26 1.71 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.22</radius>
+              <length>3.42</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_48_can_a">
+          <pose relative_to="trees_link">0.8100 20.2600 3.4200 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>1.37</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_48_can_b">
+          <pose relative_to="trees_link">1.3854 19.9175 3.8995 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.99</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.142 0.425 0.159 1.000</ambient>
+            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_48_can_c">
+          <pose relative_to="trees_link">0.2894 20.6984 3.1734 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.88</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.120 0.360 0.135 1.000</ambient>
+            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="tree_49_trunk">
+          <pose relative_to="trees_link">2.4200 -15.5400 1.7450 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.17</radius>
+              <length>3.49</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.225 0.150 0.090 1.000</ambient>
+            <diffuse>0.300 0.200 0.120 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <collision name="tree_49_col">
+          <pose relative_to="trees_link">2.42 -15.54 1.75 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.17</radius>
+              <length>3.49</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="tree_49_can_a">
+          <pose relative_to="trees_link">2.4200 -15.5400 3.4900 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.39</radius>
@@ -2674,8 +3542,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_35_can_b">
-          <pose relative_to="trees_link">6.4338 -10.8075 5.3865 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_49_can_b">
+          <pose relative_to="trees_link">3.0038 -15.8875 3.9765 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>1.00</radius>
@@ -2687,8 +3555,8 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_35_can_c">
-          <pose relative_to="trees_link">5.3218 -10.0152 4.6498 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_49_can_c">
+          <pose relative_to="trees_link">1.8918 -15.0952 3.2398 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>0.89</radius>
@@ -2700,12 +3568,12 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_36_trunk">
-          <pose relative_to="trees_link">1.0500 12.8800 1.9200 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_50_trunk">
+          <pose relative_to="trees_link">-17.6700 -9.8000 1.8600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
               <radius>0.18</radius>
-              <length>3.84</length>
+              <length>3.72</length>
             </cylinder>
           </geometry>
           <material>
@@ -2714,60 +3582,60 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_36_col">
-          <pose relative_to="trees_link">1.05 12.88 1.92 0 0 0</pose>
+        <collision name="tree_50_col">
+          <pose relative_to="trees_link">-17.67 -9.80 1.86 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.18</radius>
-              <length>3.84</length>
+              <length>3.72</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_36_can_a">
-          <pose relative_to="trees_link">1.0500 12.8800 3.8400 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_50_can_a">
+          <pose relative_to="trees_link">-17.6700 -9.8000 3.7200 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>2.00</radius>
+              <radius>1.29</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_36_can_b">
-          <pose relative_to="trees_link">1.8900 12.3800 4.5400 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_50_can_b">
+          <pose relative_to="trees_link">-17.1282 -10.1225 4.1715 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.44</radius>
+              <radius>0.93</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.142 0.425 0.159 1.000</ambient>
-            <diffuse>0.189 0.566 0.212 1.000</diffuse>
+            <ambient>0.106 0.389 0.133 1.000</ambient>
+            <diffuse>0.142 0.519 0.177 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_36_can_c">
-          <pose relative_to="trees_link">0.2900 13.5200 3.4800 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_50_can_c">
+          <pose relative_to="trees_link">-18.1602 -9.3872 3.4878 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.28</radius>
+              <radius>0.83</radius>
             </sphere>
           </geometry>
           <material>
-            <ambient>0.120 0.360 0.135 1.000</ambient>
-            <diffuse>0.160 0.480 0.180 1.000</diffuse>
+            <ambient>0.090 0.330 0.112 1.000</ambient>
+            <diffuse>0.120 0.440 0.150 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_37_trunk">
-          <pose relative_to="trees_link">-1.1300 9.6600 2.4650 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_51_trunk">
+          <pose relative_to="trees_link">17.6200 10.2800 2.4300 0.0000 0.0000 0.0000</pose>
           <geometry>
             <cylinder>
-              <radius>0.21</radius>
-              <length>4.93</length>
+              <radius>0.24</radius>
+              <length>4.86</length>
             </cylinder>
           </geometry>
           <material>
@@ -2776,20 +3644,20 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <collision name="tree_37_col">
-          <pose relative_to="trees_link">-1.13 9.66 2.46 0 0 0</pose>
+        <collision name="tree_51_col">
+          <pose relative_to="trees_link">17.62 10.28 2.43 0 0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.21</radius>
-              <length>4.93</length>
+              <radius>0.24</radius>
+              <length>4.86</length>
             </cylinder>
           </geometry>
         </collision>
-        <visual name="tree_37_can_a">
-          <pose relative_to="trees_link">-1.1300 9.6600 4.9300 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_51_can_a">
+          <pose relative_to="trees_link">17.6200 10.2800 4.8600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.67</radius>
+              <radius>1.84</radius>
             </sphere>
           </geometry>
           <material>
@@ -2798,11 +3666,11 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_37_can_b">
-          <pose relative_to="trees_link">-0.4286 9.2425 5.5145 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_51_can_b">
+          <pose relative_to="trees_link">18.3928 9.8200 5.5040 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.20</radius>
+              <radius>1.32</radius>
             </sphere>
           </geometry>
           <material>
@@ -2811,11 +3679,11 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="tree_37_can_c">
-          <pose relative_to="trees_link">-1.7646 10.1944 4.6294 0.0000 0.0000 0.0000</pose>
+        <visual name="tree_51_can_c">
+          <pose relative_to="trees_link">16.9208 10.8688 4.5288 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>1.07</radius>
+              <radius>1.18</radius>
             </sphere>
           </geometry>
           <material>
@@ -2829,11 +3697,24 @@
     <model name="jungle_undergrowth">
       <static>true</static>
       <link name="under_link">
-        <visual name="bush_1">
-          <pose relative_to="under_link">-0.0501 -5.0798 0.2500 0.0000 0.0000 0.0000</pose>
+        <visual name="rock_0">
+          <pose relative_to="under_link">-2.0261 -6.2458 0.1600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.60</radius>
+              <radius>0.33</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.270 0.285 0.262 1.000</ambient>
+            <diffuse>0.360 0.380 0.350 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_1">
+          <pose relative_to="under_link">-0.3436 5.5290 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.43</radius>
             </sphere>
           </geometry>
           <material>
@@ -2843,28 +3724,15 @@
           </material>
         </visual>
         <visual name="bush_2">
-          <pose relative_to="under_link">4.1239 -3.7256 0.2500 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="under_link">2.5786 5.8884 0.2500 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.58</radius>
+              <radius>0.53</radius>
             </sphere>
           </geometry>
           <material>
             <ambient>0.105 0.315 0.105 1.000</ambient>
             <diffuse>0.140 0.420 0.140 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="rock_3">
-          <pose relative_to="under_link">-6.9031 2.8149 0.1600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.41</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.270 0.285 0.262 1.000</ambient>
-            <diffuse>0.360 0.380 0.350 1.000</diffuse>
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
@@ -2920,112 +3788,21 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
+        <visual name="bush_8">
+          <pose relative_to="under_link">-1.1318 7.3023 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.50</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
         <visual name="rock_9">
-          <pose relative_to="under_link">5.7266 -4.0181 0.1600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.35</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.270 0.285 0.262 1.000</ambient>
-            <diffuse>0.360 0.380 0.350 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="bush_10">
-          <pose relative_to="under_link">-1.1315 -3.7848 0.2500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.68</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.105 0.315 0.105 1.000</ambient>
-            <diffuse>0.140 0.420 0.140 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="bush_11">
-          <pose relative_to="under_link">7.2167 -1.7524 0.2500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.65</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.105 0.315 0.105 1.000</ambient>
-            <diffuse>0.140 0.420 0.140 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="rock_12">
-          <pose relative_to="under_link">-7.8120 1.1513 0.1600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.38</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.270 0.285 0.262 1.000</ambient>
-            <diffuse>0.360 0.380 0.350 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="bush_14">
-          <pose relative_to="under_link">-1.2893 4.7909 0.2500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.55</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.105 0.315 0.105 1.000</ambient>
-            <diffuse>0.140 0.420 0.140 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="rock_15">
-          <pose relative_to="under_link">-9.7487 3.5853 0.1600 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.46</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.270 0.285 0.262 1.000</ambient>
-            <diffuse>0.360 0.380 0.350 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="bush_16">
-          <pose relative_to="under_link">-4.1003 -0.6047 0.2500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.51</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.105 0.315 0.105 1.000</ambient>
-            <diffuse>0.140 0.420 0.140 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="bush_17">
-          <pose relative_to="under_link">-8.1253 -4.5444 0.2500 0.0000 0.0000 0.0000</pose>
-          <geometry>
-            <sphere>
-              <radius>0.49</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <ambient>0.105 0.315 0.105 1.000</ambient>
-            <diffuse>0.140 0.420 0.140 1.000</diffuse>
-            <specular>0.22 0.22 0.22 1.0</specular>
-          </material>
-        </visual>
-        <visual name="rock_18">
-          <pose relative_to="under_link">1.6396 -4.1560 0.1600 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="under_link">0.7973 -6.5087 0.1600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>0.28</radius>
@@ -3037,11 +3814,128 @@
             <specular>0.22 0.22 0.22 1.0</specular>
           </material>
         </visual>
-        <visual name="bush_19">
-          <pose relative_to="under_link">6.0104 0.8902 0.2500 0.0000 0.0000 0.0000</pose>
+        <visual name="bush_10">
+          <pose relative_to="under_link">-5.2336 0.3435 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.53</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_11">
+          <pose relative_to="under_link">-5.6287 4.0764 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.55</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="rock_12">
+          <pose relative_to="under_link">6.4702 -8.0736 0.1600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.34</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.270 0.285 0.262 1.000</ambient>
+            <diffuse>0.360 0.380 0.350 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_13">
+          <pose relative_to="under_link">-5.3029 -8.4511 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.61</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_14">
+          <pose relative_to="under_link">-7.7845 0.8402 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.66</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="rock_15">
+          <pose relative_to="under_link">-8.0351 -1.9057 0.1600 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.29</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.270 0.285 0.262 1.000</ambient>
+            <diffuse>0.360 0.380 0.350 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_16">
+          <pose relative_to="under_link">-2.9785 6.3641 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.38</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_17">
+          <pose relative_to="under_link">-5.7517 -3.4514 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.45</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.105 0.315 0.105 1.000</ambient>
+            <diffuse>0.140 0.420 0.140 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="rock_18">
+          <pose relative_to="under_link">1.8903 -3.4540 0.1600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
               <radius>0.42</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.270 0.285 0.262 1.000</ambient>
+            <diffuse>0.360 0.380 0.350 1.000</diffuse>
+            <specular>0.22 0.22 0.22 1.0</specular>
+          </material>
+        </visual>
+        <visual name="bush_19">
+          <pose relative_to="under_link">-1.2107 5.0830 0.2500 0.0000 0.0000 0.0000</pose>
+          <geometry>
+            <sphere>
+              <radius>0.37</radius>
             </sphere>
           </geometry>
           <material>
@@ -3051,10 +3945,10 @@
           </material>
         </visual>
         <visual name="bush_20">
-          <pose relative_to="under_link">-8.5501 -3.1025 0.2500 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="under_link">0.2520 -5.2895 0.2500 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.42</radius>
+              <radius>0.48</radius>
             </sphere>
           </geometry>
           <material>
@@ -3064,10 +3958,10 @@
           </material>
         </visual>
         <visual name="rock_21">
-          <pose relative_to="under_link">4.6131 -3.1747 0.1600 0.0000 0.0000 0.0000</pose>
+          <pose relative_to="under_link">5.4270 -7.1056 0.1600 0.0000 0.0000 0.0000</pose>
           <geometry>
             <sphere>
-              <radius>0.49</radius>
+              <radius>0.47</radius>
             </sphere>
           </geometry>
           <material>
@@ -3080,7 +3974,7 @@
     </model>
     <model name="animal_elephant_01">
       <static>true</static>
-      <pose relative_to="world">4.600 2.200 0.000 0 0 2.4000</pose>
+      <pose relative_to="world">11.800 4.800 0.000 0 0 2.6000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.9200 0.0000 0.0000 0.0000</pose>
@@ -3236,7 +4130,7 @@
     </model>
     <model name="animal_tiger_01">
       <static>true</static>
-      <pose relative_to="world">5.800 -1.800 0.000 0 0 2.8000</pose>
+      <pose relative_to="world">13.500 -4.200 0.000 0 0 2.8000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.4800 0.0000 0.0000 0.0000</pose>
@@ -3416,7 +4310,7 @@
     </model>
     <model name="animal_deer_01">
       <static>true</static>
-      <pose relative_to="world">2.900 4.800 0.000 0 0 -1.4000</pose>
+      <pose relative_to="world">7.800 10.600 0.000 0 0 -1.4000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.7000 0.0000 0.0000 0.0000</pose>
@@ -3559,7 +4453,7 @@
     </model>
     <model name="animal_bear_01">
       <static>true</static>
-      <pose relative_to="world">3.200 -5.200 0.000 0 0 1.2000</pose>
+      <pose relative_to="world">8.400 -11.200 0.000 0 0 1.2000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.5800 0.0000 0.0000 0.0000</pose>
@@ -3686,7 +4580,7 @@
     </model>
     <model name="animal_zebra_01">
       <static>true</static>
-      <pose relative_to="world">8.200 0.400 0.000 0 0 -2.9000</pose>
+      <pose relative_to="world">16.800 0.800 0.000 0 0 -2.9000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.7800 0.0000 0.0000 0.0000</pose>
@@ -3866,7 +4760,7 @@
     </model>
     <model name="animal_parrot_01">
       <static>true</static>
-      <pose relative_to="world">4.000 0.100 0.000 0 0 3.1000</pose>
+      <pose relative_to="world">9.600 0.400 0.000 0 0 3.1000</pose>
       <link name="body_link">
         <visual name="perch_post">
           <pose relative_to="body_link">0.0000 0.0000 0.5600 0.0000 0.0000 0.0000</pose>
@@ -3964,7 +4858,7 @@
     </model>
     <model name="animal_boar_01">
       <static>true</static>
-      <pose relative_to="world">-4.800 3.800 0.000 0 0 -0.7000</pose>
+      <pose relative_to="world">-10.800 8.200 0.000 0 0 -0.7000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.4200 0.0000 0.0000 0.0000</pose>
@@ -4080,7 +4974,7 @@
     </model>
     <model name="animal_elephant_02">
       <static>true</static>
-      <pose relative_to="world">-6.200 -3.500 0.000 0 0 0.5000</pose>
+      <pose relative_to="world">-12.600 -7.800 0.000 0 0 0.5000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.9200 0.0000 0.0000 0.0000</pose>
@@ -4236,7 +5130,7 @@
     </model>
     <model name="animal_tiger_02">
       <static>true</static>
-      <pose relative_to="world">-2.200 -6.600 0.000 0 0 1.6000</pose>
+      <pose relative_to="world">-4.600 -13.400 0.000 0 0 1.6000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.4800 0.0000 0.0000 0.0000</pose>
@@ -4416,7 +5310,7 @@
     </model>
     <model name="animal_deer_02">
       <static>true</static>
-      <pose relative_to="world">-1.800 6.800 0.000 0 0 -1.6000</pose>
+      <pose relative_to="world">-3.800 14.200 0.000 0 0 -1.6000</pose>
       <link name="body_link">
         <visual name="torso">
           <pose relative_to="body_link">0.0000 0.0000 0.7000 0.0000 0.0000 0.0000</pose>
@@ -10294,7 +11188,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_00/camera/image_raw</topic>
           <camera>
@@ -10874,7 +11768,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_01/camera/image_raw</topic>
           <camera>
@@ -11454,7 +12348,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_02/camera/image_raw</topic>
           <camera>
@@ -12034,7 +12928,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_03/camera/image_raw</topic>
           <camera>
@@ -12614,7 +13508,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_04/camera/image_raw</topic>
           <camera>
@@ -13194,7 +14088,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_05/camera/image_raw</topic>
           <camera>
@@ -13774,7 +14668,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_06/camera/image_raw</topic>
           <camera>
@@ -14354,7 +15248,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_07/camera/image_raw</topic>
           <camera>
@@ -14934,7 +15828,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_08/camera/image_raw</topic>
           <camera>
@@ -15514,7 +16408,7 @@
         <sensor name="front_cam" type="camera">
           <pose relative_to="base_link">0.03270 0.00000 0.01550 0 0 0</pose>
           <always_on>1</always_on>
-          <update_rate>8</update_rate>
+          <update_rate>4</update_rate>
           <visualize>false</visualize>
           <topic>/cam_09/camera/image_raw</topic>
           <camera>

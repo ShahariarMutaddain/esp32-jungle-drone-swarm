@@ -44,16 +44,16 @@ ROLLING_MOMENT_COEFF = 1.0e-7
 
 # Import exact geometry/animal/tree helpers directly into this self-contained script
 ANIMALS = [
-    {"id": "animal_elephant_01", "species": "elephant", "xyz": [ 4.6,  2.2, 0.0], "yaw":  2.4, "radius": 0.95, "height": 1.45, "color_tag": "grey"},
-    {"id": "animal_tiger_01",    "species": "tiger",    "xyz": [ 5.8, -1.8, 0.0], "yaw":  2.8, "radius": 0.65, "height": 0.72, "color_tag": "orange"},
-    {"id": "animal_deer_01",     "species": "deer",     "xyz": [ 2.9,  4.8, 0.0], "yaw": -1.4, "radius": 0.55, "height": 1.10, "color_tag": "tan"},
-    {"id": "animal_bear_01",     "species": "bear",     "xyz": [ 3.2, -5.2, 0.0], "yaw":  1.2, "radius": 0.70, "height": 0.95, "color_tag": "brown"},
-    {"id": "animal_zebra_01",    "species": "zebra",    "xyz": [ 8.2,  0.4, 0.0], "yaw": -2.9, "radius": 0.70, "height": 1.25, "color_tag": "bw_stripe"},
-    {"id": "animal_parrot_01",   "species": "parrot",   "xyz": [ 4.0,  0.1, 0.0], "yaw":  3.1, "radius": 0.30, "height": 1.35, "color_tag": "crimson"},
-    {"id": "animal_boar_01",     "species": "boar",     "xyz": [-4.8,  3.8, 0.0], "yaw": -0.7, "radius": 0.50, "height": 0.58, "color_tag": "charcoal"},
-    {"id": "animal_elephant_02", "species": "elephant", "xyz": [-6.2, -3.5, 0.0], "yaw":  0.5, "radius": 0.95, "height": 1.45, "color_tag": "grey"},
-    {"id": "animal_tiger_02",    "species": "tiger",    "xyz": [-2.2, -6.6, 0.0], "yaw":  1.6, "radius": 0.65, "height": 0.72, "color_tag": "orange"},
-    {"id": "animal_deer_02",     "species": "deer",     "xyz": [-1.8,  6.8, 0.0], "yaw": -1.6, "radius": 0.55, "height": 1.10, "color_tag": "tan"},
+    {"id": "animal_elephant_01", "species": "elephant", "xyz": [ 11.8,   4.8, 0.0], "yaw":  2.6, "radius": 0.95, "height": 1.45, "color_tag": "grey"},
+    {"id": "animal_tiger_01",    "species": "tiger",    "xyz": [ 13.5,  -4.2, 0.0], "yaw":  2.8, "radius": 0.65, "height": 0.72, "color_tag": "orange"},
+    {"id": "animal_deer_01",     "species": "deer",     "xyz": [  7.8,  10.6, 0.0], "yaw": -1.4, "radius": 0.55, "height": 1.10, "color_tag": "tan"},
+    {"id": "animal_bear_01",     "species": "bear",     "xyz": [  8.4, -11.2, 0.0], "yaw":  1.2, "radius": 0.70, "height": 0.95, "color_tag": "brown"},
+    {"id": "animal_zebra_01",    "species": "zebra",    "xyz": [ 16.8,   0.8, 0.0], "yaw": -2.9, "radius": 0.70, "height": 1.25, "color_tag": "bw_stripe"},
+    {"id": "animal_parrot_01",   "species": "parrot",   "xyz": [  9.6,   0.4, 0.0], "yaw":  3.1, "radius": 0.30, "height": 1.35, "color_tag": "crimson"},
+    {"id": "animal_boar_01",     "species": "boar",     "xyz": [-10.8,   8.2, 0.0], "yaw": -0.7, "radius": 0.50, "height": 0.58, "color_tag": "charcoal"},
+    {"id": "animal_elephant_02", "species": "elephant", "xyz": [-12.6,  -7.8, 0.0], "yaw":  0.5, "radius": 0.95, "height": 1.45, "color_tag": "grey"},
+    {"id": "animal_tiger_02",    "species": "tiger",    "xyz": [ -4.6, -13.4, 0.0], "yaw":  1.6, "radius": 0.65, "height": 0.72, "color_tag": "orange"},
+    {"id": "animal_deer_02",     "species": "deer",     "xyz": [ -3.8,  14.2, 0.0], "yaw": -1.6, "radius": 0.55, "height": 1.10, "color_tag": "tan"},
 ]
 
 MATS = {
@@ -365,7 +365,7 @@ def build_drone_el(meta, comp, model_name, robot_ns, spawn_xyz, is_cam=False, is
         sensor = ET.SubElement(base, "sensor", {"name": "front_cam", "type": "camera"})
         ET.SubElement(sensor, "pose", {"relative_to": "base_link"}).text = f"{fmt(cam_xyz, 5)} 0 0 0"
         ET.SubElement(sensor, "always_on").text = "1"
-        ET.SubElement(sensor, "update_rate").text = "8"
+        ET.SubElement(sensor, "update_rate").text = "4"  # Optimized for smooth WSL2 ogre2 FPS across 10 CAMs
         ET.SubElement(sensor, "visualize").text = "false"
         ET.SubElement(sensor, "topic").text = f"/{robot_ns}/camera/image_raw"
         cam = ET.SubElement(sensor, "camera")
@@ -552,22 +552,22 @@ def build_animal_model(animal):
 
 
 def generate_trees():
-    """Place 38 lush tropical jungle trees clear of launch clearing and animal spots."""
+    """Place 52 lush tropical jungle trees clear of launch clearing and animal spots."""
     rng = random.Random(42)
     trees = []
     attempts = 0
-    while len(trees) < 38 and attempts < 2000:
+    while len(trees) < 52 and attempts < 3500:
         attempts += 1
-        r = rng.uniform(3.8, 13.5)
+        r = rng.uniform(5.2, 22.0)
         ang = rng.uniform(-math.pi, math.pi)
         tx, ty = math.cos(ang) * r, math.sin(ang) * r
-        # Keep open central clearing around launch pads (|x| < 3.6, |y| < 3.0)
-        if -3.8 < tx < 3.2 and -3.2 < ty < 3.2:
+        # Keep open central clearing around launch pads (|x| < 5.0, |y| < 4.5)
+        if -5.2 < tx < 5.0 and -4.5 < ty < 4.5:
             continue
         # Keep clear of animal footprints + camera observation corridors
-        if any(math.hypot(tx - a["xyz"][0], ty - a["xyz"][1]) < (a["radius"] + 1.55) for a in ANIMALS):
+        if any(math.hypot(tx - a["xyz"][0], ty - a["xyz"][1]) < (a["radius"] + 2.15) for a in ANIMALS):
             continue
-        if any(math.hypot(tx - t["x"], ty - t["y"]) < 2.25 for t in trees):
+        if any(math.hypot(tx - t["x"], ty - t["y"]) < 2.65 for t in trees):
             continue
         trees.append({
             "id": f"tree_{len(trees):02d}",
@@ -634,8 +634,8 @@ def build_jungle_environment(world, trees, delta_form):
     props = ET.SubElement(world, "model", {"name": "jungle_undergrowth"})
     ET.SubElement(props, "static").text = "true"
     ul = ET.SubElement(props, "link", {"name": "under_link"})
-    for k in range(22):
-        r = rng.uniform(3.9, 10.5)
+    for k in range(30):
+        r = rng.uniform(5.6, 18.5)
         a = rng.uniform(-math.pi, math.pi)
         bx, by = math.cos(a) * r, math.sin(a) * r
         if any(math.hypot(bx - an["xyz"][0], by - an["xyz"][1]) < 1.3 for an in ANIMALS):
@@ -691,8 +691,8 @@ def main():
     sdf_w = ET.Element("sdf", {"version": "1.9"})
     world = ET.SubElement(sdf_w, "world", {"name": WORLD_NAME})
 
-    phys = ET.SubElement(world, "physics", {"name": "3ms", "type": "ignored"})
-    ET.SubElement(phys, "max_step_size").text = "0.003"
+    phys = ET.SubElement(world, "physics", {"name": "4ms", "type": "ignored"})
+    ET.SubElement(phys, "max_step_size").text = "0.004"
     ET.SubElement(phys, "real_time_factor").text = "1.0"
 
     for fn, name in [
@@ -708,15 +708,15 @@ def main():
     ET.SubElement(sp, "render_engine").text = "ogre2"
 
     scene = ET.SubElement(world, "scene")
-    ET.SubElement(scene, "ambient").text = "0.60 0.65 0.60 1.0"
+    ET.SubElement(scene, "ambient").text = "0.65 0.70 0.65 1.0"
     ET.SubElement(scene, "background").text = "0.62 0.80 0.90 1.0"
-    ET.SubElement(scene, "shadows").text = "true"
+    ET.SubElement(scene, "shadows").text = "false"  # Major WSL2 ogre2 FPS optimization for 20 drones + 10 CAMs
 
     # Native Gazebo Harmonic GUI with embedded live raw + OpenCV-annotated camera feeds!
     world.append(build_gazebo_gui())
 
     sun = ET.SubElement(world, "light", {"type": "directional", "name": "sun"})
-    ET.SubElement(sun, "cast_shadows").text = "true"
+    ET.SubElement(sun, "cast_shadows").text = "false"
     ET.SubElement(sun, "pose").text = "0 0 18 0 0 0"
     ET.SubElement(sun, "diffuse").text = "0.95 0.92 0.84 1.0"
     ET.SubElement(sun, "specular").text = "0.28 0.28 0.25 1.0"
@@ -761,17 +761,19 @@ def main():
         "camera": {
             "hfov_deg": 66.0,
             "vfov_deg": 50.0,
-            "detect_range_m": 5.5,
-            "observe_standoff_m": 1.55,
+            "detect_range_m": 6.0,
+            "observe_standoff_m": 1.65,
             "observe_alt_m": 1.25,
+            "recall_cooldown_s": 25.0,
             "image_topic_template": "/{name}/camera/image_raw",
         },
         "safety": {
             "separation_radius_m": 0.50,
             "repulsion_gain": 1.9,
             "swirl_gain": 0.42,
-            "max_speed_mps": 2.4,
-            "max_climb_mps": 1.5,
+            "max_speed_mps": 2.6,
+            "recall_max_speed_mps": 3.4,
+            "max_climb_mps": 1.6,
             "tree_avoid_margin_m": 0.55,
         },
         "animals": ANIMALS,

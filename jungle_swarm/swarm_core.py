@@ -69,11 +69,13 @@ class JungleSwarmCore:
         self.detect_range = float(cfg["camera"]["detect_range_m"])
         self.obs_standoff = float(cfg["camera"]["observe_standoff_m"])
         self.obs_alt = float(cfg["camera"]["observe_alt_m"])
+        self.recall_cooldown_s = float(cfg["camera"].get("recall_cooldown_s", 25.0))
 
         self.sep_radius = float(cfg["safety"]["separation_radius_m"])
         self.rep_gain = float(cfg["safety"]["repulsion_gain"])
         self.swirl_gain = float(cfg["safety"]["swirl_gain"])
         self.max_speed = float(cfg["safety"]["max_speed_mps"])
+        self.recall_max_speed = float(cfg["safety"].get("recall_max_speed_mps", 3.4))
         self.max_climb = float(cfg["safety"]["max_climb_mps"])
         self.tree_margin = float(cfg["safety"]["tree_avoid_margin_m"])
         self.hover_alt = float(cfg.get("default_hover_alt_m", 1.35))
@@ -92,9 +94,11 @@ class JungleSwarmCore:
         self.yaws = np.zeros(self.n, dtype=float)
 
         # Per-drone role/state for dashboard & observation lock-on
-        self.drone_states: List[str] = ["IDLE"] * self.n   # IDLE|FORMATION|DISPATCHING|OBSERVING
+        self.drone_states: List[str] = ["IDLE"] * self.n   # IDLE|FORMATION|DISPATCHING|OBSERVING|RECALLING
         self.assigned_animal: Dict[str, Optional[str]] = {n: None for n in self.cam_drones}
         self.obs_targets: Dict[str, Tuple[np.ndarray, float]] = {}  # cam_name -> (pos, yaw)
+        self.recalling_cams: set = set()
+        self.animal_cooldown_until: Dict[str, float] = {an["id"]: 0.0 for an in self.animals}
         self.animal_status: Dict[str, dict] = {
             an["id"]: {
                 "id": an["id"],
@@ -177,34 +181,47 @@ class JungleSwarmCore:
         with self.lock:
             self.cruise_speed = float(np.clip(speed, 0.3, 2.2))
 
-    def release_cam(self, cam_name: str):
+    def release_cam(self, cam_name: str, now: Optional[float] = None):
+        t_now = time.time() if now is None else now
         with self.lock:
             aid = self.assigned_animal.get(cam_name)
             if aid and aid in self.animal_status:
                 self.animal_status[aid]["status"] = "UNDETECTED"
                 self.animal_status[aid]["observer"] = None
+                self.animal_cooldown_until[aid] = t_now + self.recall_cooldown_s
             self.assigned_animal[cam_name] = None
             self.obs_targets.pop(cam_name, None)
             if cam_name in self.name_to_idx:
-                self.drone_states[self.name_to_idx[cam_name]] = "FORMATION" if self.armed else "IDLE"
-            self._log_event(f"{cam_name} released -> rejoining swarm formation")
+                if self.armed:
+                    self.recalling_cams.add(cam_name)
+                    self.drone_states[self.name_to_idx[cam_name]] = "RECALLING"
+                else:
+                    self.recalling_cams.discard(cam_name)
+                    self.drone_states[self.name_to_idx[cam_name]] = "IDLE"
+            self._log_event(f"{cam_name} RECALLED ({int(self.recall_cooldown_s)}s cooldown) -> returning to swarm slot")
 
-    def release_all_locked(self):
+    def release_all_locked(self, now: Optional[float] = None):
+        t_now = time.time() if now is None else now
         for cn in list(self.cam_drones):
             aid = self.assigned_animal.get(cn)
+            was_assigned = aid is not None or cn in self.obs_targets
             if aid and aid in self.animal_status:
                 self.animal_status[aid]["status"] = "UNDETECTED"
                 self.animal_status[aid]["observer"] = None
+                self.animal_cooldown_until[aid] = t_now + self.recall_cooldown_s
             self.assigned_animal[cn] = None
             self.obs_targets.pop(cn, None)
             idx = self.name_to_idx[cn]
-            if self.armed:
+            if self.armed and was_assigned:
+                self.recalling_cams.add(cn)
+                self.drone_states[idx] = "RECALLING"
+            elif self.armed:
                 self.drone_states[idx] = "FORMATION"
 
-    def release_all(self):
+    def release_all(self, now: Optional[float] = None):
         with self.lock:
-            self.release_all_locked()
-            self._log_event("All observing CAM drones recalled to swarm")
+            self.release_all_locked(now=now)
+            self._log_event(f"All observing CAM drones RECALLED -> flying back to swarm ({int(self.recall_cooldown_s)}s cooldown)")
 
     def _log_event(self, text: str, species: str = "", animal_id: str = "", observer: str = "", conf: float = 0.0):
         self.events.insert(0, {
@@ -244,8 +261,10 @@ class JungleSwarmCore:
             return
         self.last_vision_tick = now
 
-        # Check each CAM drone's FOV (real OpenCV pixel check if live frame arrives, else frustum)
+        # Check each CAM drone's FOV (skip drones currently RECALLING back to formation!)
         for cn in self.cam_drones:
+            if cn in self.recalling_cams:
+                continue
             idx = self.name_to_idx[cn]
             cpos = self.positions[idx]
             cyaw = float(self.yaws[idx])
@@ -269,14 +288,18 @@ class JungleSwarmCore:
                 st["last_seen"] = time.strftime("%H:%M:%S")
                 st["confidence"] = max(st["confidence"], hit["confidence"])
 
-                # Already claimed by an observing/dispatched CAM drone? Skip!
+                # Already claimed OR recently recalled (cooldown active)? Skip!
                 if st["observer"] is not None:
                     continue
+                if now < self.animal_cooldown_until.get(aid, 0.0):
+                    continue
 
-                # Find nearest FREE CAM drone (in FORMATION) to go observe & stay locked on target
+                # Find nearest FREE CAM drone (in FORMATION, not recalling!) to go observe & stay locked on target
                 free_cams = [
                     c for c in self.cam_drones
-                    if self.assigned_animal.get(c) is None and c not in self.obs_targets
+                    if self.assigned_animal.get(c) is None
+                    and c not in self.obs_targets
+                    and c not in self.recalling_cams
                 ]
                 if not free_cams:
                     continue
@@ -302,9 +325,9 @@ class JungleSwarmCore:
                     conf=hit["confidence"],
                 )
 
-    def compute_commands(self, dt: float) -> List[Tuple[float, float, float, float]]:
+    def compute_commands(self, dt: float, sim_now: Optional[float] = None) -> List[Tuple[float, float, float, float]]:
         with self.lock:
-            now = time.time()
+            now = time.time() if sim_now is None else sim_now
             cmds = [(0.0, 0.0, 0.0, 0.0)] * self.n
             if not self.armed:
                 return cmds
@@ -362,15 +385,20 @@ class JungleSwarmCore:
                         self.drone_states[i] = "DISPATCHING"
                     yr = 2.2 * wrap_angle(target_yaw - yaw_i)
                 else:
-                    # Formation member (leader + followers + unassigned CAM scouts)
+                    # Formation member (leader + followers + unassigned/recalling CAM scouts)
                     target_i = self.ref_pos + R_leader @ offsets[i]
                     if self.mode == "land":
                         target_i[2] = 0.016
                     err = target_i - pos_i
-                    kp = 1.6 if i == 0 else 1.75
+                    err_norm = float(np.linalg.norm(err))
+                    is_recalling = name in self.recalling_cams
+                    if is_recalling and err_norm < 0.45:
+                        self.recalling_cams.discard(name)
+                        is_recalling = False
+                    kp = 2.45 if is_recalling else (1.6 if i == 0 else 1.75)
                     v_cmd = v_leader_world + kp * err
                     yr = yaw_rate_leader + 2.0 * wrap_angle(self.ref_yaw - yaw_i)
-                    self.drone_states[i] = "FORMATION"
+                    self.drone_states[i] = "RECALLING" if is_recalling else "FORMATION"
 
                 # Pairwise drone collision avoidance
                 rep = np.zeros(3, dtype=float)
@@ -401,8 +429,9 @@ class JungleSwarmCore:
                 v_cmd += rep
                 v_xy = v_cmd[:2]
                 xy_n = float(np.linalg.norm(v_xy))
-                if xy_n > self.max_speed:
-                    v_cmd[:2] = v_xy * (self.max_speed / xy_n)
+                spd_cap = self.recall_max_speed if name in self.recalling_cams else self.max_speed
+                if xy_n > spd_cap:
+                    v_cmd[:2] = v_xy * (spd_cap / xy_n)
                 v_cmd[2] = float(np.clip(v_cmd[2], -self.max_climb, self.max_climb))
                 yr = float(np.clip(yr, -2.0, 2.0))
 
@@ -443,6 +472,7 @@ class JungleSwarmCore:
                     "total": self.n,
                     "cam": len(self.cam_drones),
                     "observing": sum(1 for s in self.drone_states if s in ("DISPATCHING", "OBSERVING")),
+                    "recalling": len(self.recalling_cams),
                     "spotted_animals": sum(1 for a in self.animal_status.values() if a["status"] == "OBSERVING"),
                 },
             }
