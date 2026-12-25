@@ -44,6 +44,17 @@ Structured as a clean standalone repository mirroring [unit0_description](https:
 
 ---
 
+## Single-Unit Build (Non-CAM & CAM) & Circuit Diagram
+
+Want to build and test **just one physical drone** — either the **standard non-CAM unit** (`ESP32-S3-DevKitC-1 N16R8`) or the **CAM unit** (`ESP32-S3 N16R8 CAM + OV2640`)? See the dedicated **[single_unit/README.md](single_unit/README.md)** guide for BOM, pinout comparison, Mermaid diagrams, Arduino IDE settings, and props-off bench-test commands.
+
+![Single-Unit Circuit Diagrams for Non-CAM and CAM Variants](images/single_unit_circuit_diagram.png)
+
+- **Non-CAM firmware**: `single_unit/esp32_s3_std_single_unit/esp32_s3_std_single_unit.ino` (GPIO 4/5/6/7 PWMs, MPU6050 on SDA=8/SCL=9, 250 Hz complementary filter + PD stabilizer, Serial arm/disarm/bench-test)
+- **CAM firmware**: `single_unit/esp32_s3_cam_single_unit/esp32_s3_cam_single_unit.ino` (remapped GPIO 1/2/41/42 PWMs, MPU6050 on SDA=38/SCL=39, OV2640 QVGA RGB565 in OPI PSRAM, starter color-blob JSON output — verify exact board pinout before wiring!)
+
+---
+
 ## Repository File Descriptions
 
 ### Top-Level Files
@@ -88,7 +99,14 @@ Structured as a clean standalone repository mirroring [unit0_description](https:
 | `models/esp32_s3_drone/` | Standalone standard non-CAM drone model (`model.config`, `model.sdf`, and meter-scaled `meshes/*.stl`). |
 | `models/esp32_s3_cam_drone/` | Standalone CAM drone model (`model.config`, `model.sdf`, and meter-scaled `meshes/*.stl` including `chassis_cam.stl` and `esp32_s3_cam_module.stl`). |
 
-### `firmware/` — Embedded Hardware Starter
+### `single_unit/` — Standalone Single-Drone Hardware & Firmware
+| File | Description |
+| --- | --- |
+| `single_unit/README.md` | Full single-unit build guide (non-CAM & CAM): BOM, Mermaid circuit diagrams, pin mapping comparison, BD135 safety caveats, Arduino IDE settings, and bench-test sequence. |
+| `single_unit/esp32_s3_std_single_unit/esp32_s3_std_single_unit.ino` | Standalone Arduino flight controller for 1 non-CAM `ESP32-S3-DevKitC-1 N16R8` unit (4× 20 kHz LEDC PWM on GPIO 4–7, MPU6050 on SDA=8/SCL=9, PD attitude stabilizer, Serial test commands). |
+| `single_unit/esp32_s3_cam_single_unit/esp32_s3_cam_single_unit.ino` | Standalone Arduino flight + starter vision controller for 1 `ESP32-S3 N16R8 CAM` unit (remapped GPIO 1/2/41/42 PWMs, MPU6050 on SDA=38/SCL=39, OV2640 QVGA capture, JSON color-blob output). |
+
+### `firmware/` — Embedded Vision-Only Starter
 | File | Description |
 | --- | --- |
 | `firmware/esp32_s3_cam_vision/esp32_s3_cam_vision.ino` | Arduino starter sketch for ESP32-S3 N16R8 CAM + OV2640 (QVGA RGB565 in Octal PSRAM, lightweight color-signature detection emitting JSON over Serial for ESP-NOW/UDP relay). |
@@ -110,6 +128,7 @@ Structured as a clean standalone repository mirroring [unit0_description](https:
 | `images/cam_module_iso.png` | Isometric render of the standalone ESP32-S3 N16R8 CAM module with OV2640 lens, FPC ribbon, microSD slot, and flash LED. |
 | `images/jungle_world_map.png` | Top-down map of the expanded jungle world generated from `config/jungle_config.json`. |
 | `images/cv_preview_animals.jpg` | Annotated OpenCV detection output showing `PARROT`, `ZEBRA`, and `TIGER` locked with tree trunks ignored. |
+| `images/single_unit_circuit_diagram.png` | Dual-panel schematic showing exact wiring for the non-CAM unit, zoomed BD135 low-side driver stage (`180 Ω`, `10 kΩ`, `1N5819`, `470 µF`), and CAM unit remapped pinout. |
 
 ---
 
