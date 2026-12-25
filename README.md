@@ -63,6 +63,7 @@ Want to build and test **just one physical drone** — either the **standard non
 | `README.md` | Project overview, visual gallery (CAM and non-CAM units), file descriptions, quick start, and control table. |
 | `RUN_GUIDE.md` | Detailed WSL2 Ubuntu 24.04 + Gazebo Harmonic setup, single-command vs 3-terminal runs, topic checks, and WSLg troubleshooting. |
 | `.gitignore` | Excludes Python bytecode caches (`__pycache__`, `*.pyc`), pytest cache, and logs. |
+| `LICENSE` | MIT License (`Copyright (c) 2026 Shahariar Mutaddain`). |
 
 ### `jungle_swarm/` — Modular Control & Vision Package
 | File | Description |
@@ -139,9 +140,6 @@ sudo apt install -y git python3-numpy python3-opencv python3-tk python3-gz-trans
 
 cd ~
 git clone https://github.com/ShahariarMutaddain/esp32-jungle-drone-swarm.git
-
-rm -rf esp32-jungle-drone-swarm && git clone https://github.com/ShahariarMutaddain/esp32-jungle-drone-swarm.git
-
 cd ~/esp32-jungle-drone-swarm
 chmod +x launch/*.sh
 
@@ -169,3 +167,6 @@ See [RUN_GUIDE.md](RUN_GUIDE.md) for the split 3-terminal workflow, topic checks
 ```bash
 python3 -m unittest discover -s test -v
 ```
+
+## License
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 Shahariar Mutaddain.
