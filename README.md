@@ -1,13 +1,117 @@
 # ESP32-S3 20-Drone Jungle Swarm (Gazebo Harmonic + Native Camera Feeds + OpenCV Vision)
 
-Standalone **Gazebo Harmonic (`gz-sim8`)** simulation and control system for a **20-drone fleet** (10 standard **ESP32-S3-DevKitC-1 N16R8** + 10 **ESP32-S3-CAM N16R8** with forward **OV2640** cameras, 720 7×20 mm motors, bare BD135 transistors, FL/RR=CW, FR/RL=CCW) operating in a dense tropical jungle with **10 animals** and **autonomous single-CAM observation lock-on**.
+Standalone **Gazebo Harmonic (`gz-sim8`)** simulation and control system for a **20-drone fleet** operating in a dense tropical jungle:
+- **10 Standard (non-CAM) drones** (`drone_00`..`drone_09`): ESP32-S3-DevKitC-1 N16R8, 720 (7×20 mm) coreless motors, 4 bare BD135 TO-126 transistors, MPU6050, 1S LiPo (`59.78 g` modeled AUW). `drone_00` carries a gold leader beacon.
+- **10 CAM drones** (`cam_00`..`cam_09`): ESP32-S3 N16R8 CAM module with forward **OV2640 66° FOV camera**, microSD slot, flash LED, 720 motors, 4 bare BD135 transistors, MPU6050, 1S LiPo (`62.32 g` modeled AUW).
+- **Motor spin convention**: Front-Left (`FL`) & Rear-Right (`RR`) = **CW**; Front-Right (`FR`) & Rear-Left (`RL`) = **CCW**.
 
-Structured as a clean standalone repository mirroring [unit0_description](https://github.com/ShahariarMutaddain/unit0_description) (no web dashboard, no mixed CAD/STEP repo clutter):
-- **Live camera feeds right inside the Gazebo window** (`JungleRawCamera` + `JungleVision`) **and** an embedded live `320×240` preview inside the Control Panel dropdown (`cam_00`..`cam_09`, switches instantaneously with cached frames + header timestamps)
-- **Animals placed deep in the jungle (`9.6–16.8 m`)** with 52 trees out to 22 m — all 20 drones stay cleanly in formation on takeoff until you fly out to explore
-- **Fixed CAM Recall (`RECALLING` state + 25 s per-animal cooldown + boosted 3.4 m/s return)** — recalled drones zip straight back to their formation slot without immediately re-locking onto the same animal
-- **WSL2 FPS optimizations**: `4 Hz` cameras, shadows disabled, active-camera-first OpenCV processing (~70% lower CPU)
-- **Separate standalone OpenCV viewer** (`./launch/launch_viewer.sh --grid` for 2×5 mosaic of all 10 CAMs, or `--cam cam_03` single view)
+Structured as a clean standalone repository mirroring [unit0_description](https://github.com/ShahariarMutaddain/unit0_description) (no web dashboard, no CAD/STEP repo clutter).
+
+---
+
+## Visual Gallery
+
+### Non-CAM Unit (Standard `esp32_s3_drone`, 59.78 g) vs CAM Unit (`esp32_s3_cam_drone`, 62.32 g)
+
+| Non-CAM Drone Assembly (Iso) | CAM Drone Assembly (Iso) |
+| :---: | :---: |
+| ![Standard Non-CAM Drone Iso](images/std_drone_iso.png) | ![CAM Drone Iso](images/cam_drone_iso.png) |
+
+| Non-CAM Drone (Top View) | CAM Drone (Top View) | CAM Drone (Front — Unobstructed OV2640 Lens) |
+| :---: | :---: | :---: |
+| ![Standard Non-CAM Drone Top](images/std_drone_top.png) | ![CAM Drone Top](images/cam_drone_top.png) | ![CAM Drone Front](images/cam_drone_front.png) |
+
+### Standalone Board Modules
+
+| Non-CAM Module: ESP32-S3-DevKitC-1 N16R8 | CAM Module: ESP32-S3 N16R8 CAM + OV2640 (51 × 28 mm) |
+| :---: | :---: |
+| ![Standard ESP32-S3-DevKitC-1 Module](images/std_module_iso.png) | ![ESP32-S3-CAM Module with OV2640](images/cam_module_iso.png) |
+
+### Deep Jungle World Layout & OpenCV Detection Preview
+
+| 20-Drone Deep Jungle World (52 Trees, 10 Animals at 9.6–16.8 m) | OpenCV Pixel Detection Preview (Tree Trunks Filtered) |
+| :---: | :---: |
+| ![Deep Jungle World Map](images/jungle_world_map.png) | ![OpenCV Animal Detection Preview](images/cv_preview_animals.jpg) |
+
+---
+
+## Key Features
+- **Live camera feeds docked right inside the Gazebo window**: `JungleRawCamera` (`/cam_00/camera/image_raw` with topic dropdown) and `JungleVision` (`/jungle_swarm/cv_annotated` showing live OpenCV detections).
+- **Embedded live CAM preview in the Control Panel** (`teleop_panel.py`): native `tkinter` preview (`320×240` PPM, no Pillow dependency) that switches instantaneously across `cam_00`..`cam_09` and mirrors the selection to Gazebo's `JungleVision` pane.
+- **Deep jungle animal placement (`9.6–16.8 m`)**: all 20 drones stay cleanly in formation on takeoff until you fly out to explore.
+- **Autonomous single-CAM observation + reliable recall**: when a CAM drone spots an unclaimed animal, the nearest free CAM drone flies to a `1.65 m` standoff and stays locked on target while the other 19 keep following your commands. Pressing `c` triggers the **`RECALLING`** state (25 s per-animal cooldown + boosted `3.4 m/s` return gain) so recalled drones fly straight back to their formation slot without re-locking.
+- **WSL2 FPS optimizations**: `4 Hz` cameras, shadows disabled, `max_step_size = 0.004`, full-rate OpenCV on the active camera only (~70% lower background CPU load).
+
+---
+
+## Repository File Descriptions
+
+### Top-Level Files
+| File | Description |
+| --- | --- |
+| `README.md` | Project overview, visual gallery (CAM and non-CAM units), file descriptions, quick start, and control table. |
+| `RUN_GUIDE.md` | Detailed WSL2 Ubuntu 24.04 + Gazebo Harmonic setup, single-command vs 3-terminal runs, topic checks, and WSLg troubleshooting. |
+| `.gitignore` | Excludes Python bytecode caches (`__pycache__`, `*.pyc`), pytest cache, and logs. |
+
+### `jungle_swarm/` — Modular Control & Vision Package
+| File | Description |
+| --- | --- |
+| `jungle_swarm/__init__.py` | Package marker enabling `python3 -m jungle_swarm.<module>` imports. |
+| `jungle_swarm/swarm_core.py` | Core 20-drone leader-follower controller: 4 formations (`delta`, `v_arrow`, `grid`, `ring`), pairwise separation, 52-tree collision avoidance, FOV + tree-occlusion sighting check, single-CAM observation dispatch, `RECALLING` state, and 25 s per-animal cooldown. |
+| `jungle_swarm/vision_detector.py` | Real OpenCV pixel classifier (HSV segmentation, horizontal stripe merging for tigers/zebras, bear vertical-trunk rejection filter, pinhole range estimation), HUD bounding-box drawer, and synthetic perspective camera renderer for offline verification. |
+| `jungle_swarm/gz_vision_bridge.py` | Gazebo Harmonic vision node: subscribes to all 10 `/cam_XX/camera/image_raw` topics and `/jungle_swarm/active_cam`, caches latest frames for instant camera switching, runs full-rate OpenCV only on the active camera, stamps `header.stamp`/`frame_id`, and publishes `/jungle_swarm/cv_annotated` and `/jungle_swarm/detections` JSON. |
+| `jungle_swarm/teleop_panel.py` | Native desktop `tkinter` Control Panel (no web browser): embedded live `320×240` camera preview, `cam_00`..`cam_09` selector (syncs panel + Gazebo `JungleVision` pane with staggered DDS retries), clickable + keyboard `w/a/s/d/u/h/q/e/Space/t/l/r/c/1-4/n/p` controls, speed slider, and live `Obs`/`Ret`/sighting status bar. Auto-falls back to `teleop_control.py` when headless. |
+| `jungle_swarm/teleop_control.py` | Standalone terminal keyboard controller (zero GUI deps, works over SSH) plus `GzSwarmTransport` (`gz.transport13` wrapper publishing all 20 `/<name>/cmd_vel`, `/<name>/enable`, and `/jungle_swarm/active_cam` topics). |
+| `jungle_swarm/cam_feed_viewer.py` | Optional standalone OpenCV desktop viewer: `--grid` renders a 2×5 live mosaic of all 10 CAM drones; `--cam cam_03` shows one enlarged annotated feed (`n`/`p` switch, `g` toggles grid). |
+
+### `launch/` — Shell Launchers
+| File | Description |
+| --- | --- |
+| `launch/launch_all.sh` | Single-command launcher starting Gazebo Harmonic (with docked camera panes), `gz_vision_bridge.py`, and `teleop_panel.py` together with clean `Ctrl-C` teardown. |
+| `launch/launch_gazebo.sh` | Standalone launcher for `worlds/esp32_jungle_swarm_20.sdf` with `GZ_SIM_RESOURCE_PATH` configured. |
+| `launch/launch_vision.sh` | Standalone launcher for `jungle_swarm/gz_vision_bridge.py`. |
+| `launch/launch_control.sh` | Standalone launcher for `jungle_swarm/teleop_panel.py` (pass `--cli` for terminal-only mode). |
+| `launch/launch_viewer.sh` | Standalone launcher for `jungle_swarm/cam_feed_viewer.py` (pass `--grid` or `--cam cam_XX`). |
+
+### `scripts/` & `config/` — World Generator & Single Source of Truth
+| File | Description |
+| --- | --- |
+| `scripts/generate_jungle_world.py` | Self-contained generator producing `models/esp32_s3_drone/model.*`, `models/esp32_s3_cam_drone/model.*`, `worlds/esp32_jungle_swarm_20.sdf` (including docked `ImageDisplay` GUI panes), and `config/jungle_config.json`. |
+| `config/jungle_config.json` | Single source of truth consumed by every node and test: drone names, 4 formations, 52 trees, 10 deep-jungle animal positions, camera FOV/range/cooldown, and safety parameters. |
+| `config/cad_metadata.json` | Exported mass, CoM, inertia tensors, component offsets, and rotor axes for the standard non-CAM drone (59.78 g). |
+| `config/cam_cad_metadata.json` | Exported mass, CoM, inertia tensors, component offsets, rotor axes, and OV2640 lens pose for the CAM drone (62.32 g). |
+
+### `worlds/` & `models/` — Gazebo Harmonic Assets
+| Path | Description |
+| --- | --- |
+| `worlds/esp32_jungle_swarm_20.sdf` | Complete 20-drone Jungle world (10 STD + 10 CAM, 80 CW/CCW motor plugins, 10 `4 Hz` OV2640 cameras, 52 trees, 30 bushes/rocks, 10 animals, shadows off) with embedded `JungleRawCamera` and `JungleVision` `ImageDisplay` panes. |
+| `models/esp32_s3_drone/` | Standalone standard non-CAM drone model (`model.config`, `model.sdf`, and meter-scaled `meshes/*.stl`). |
+| `models/esp32_s3_cam_drone/` | Standalone CAM drone model (`model.config`, `model.sdf`, and meter-scaled `meshes/*.stl` including `chassis_cam.stl` and `esp32_s3_cam_module.stl`). |
+
+### `firmware/` — Embedded Hardware Starter
+| File | Description |
+| --- | --- |
+| `firmware/esp32_s3_cam_vision/esp32_s3_cam_vision.ino` | Arduino starter sketch for ESP32-S3 N16R8 CAM + OV2640 (QVGA RGB565 in Octal PSRAM, lightweight color-signature detection emitting JSON over Serial for ESP-NOW/UDP relay). |
+
+### `test/` — Automated Verification Suite
+| File | Description |
+| --- | --- |
+| `test/test_gazebo_gui_layout.py` | Verifies `MinimalScene → GzSceneManager → InteractiveViewControl` plugin ordering, `ogre2`, and docked `JungleRawCamera` + `JungleVision` panes. |
+| `test/test_world_geometry.py` | Verifies 10 STD + 10 CAM drones, 20 unique namespaces, 80 CW/CCW motor plugins, 10 cameras, all mesh URIs, and that all 10 animals sit ≥ 9.5 m from the origin. |
+| `test/test_vision_detector.py` | Verifies 10/10 species detection from raw pixels and confirms tree trunks are not misclassified as bears. |
+| `test/test_swarm_observation.py` | Verifies 0 detachments on takeoff, deep-jungle dispatch, stay-to-observe when the fleet moves away, cooldown blocking immediate re-lock, and physical return within 0.55 m of formation slot after recall. |
+
+### `images/` — Visual Documentation Assets
+| File | Description |
+| --- | --- |
+| `images/std_drone_iso.png` / `images/std_drone_top.png` | Isometric and top renders of the standard non-CAM drone (`59.78 g`, bare BD135, 720 motors). |
+| `images/std_module_iso.png` | Isometric render of the standalone non-CAM ESP32-S3-DevKitC-1 N16R8 module. |
+| `images/cam_drone_iso.png` / `cam_drone_top.png` / `cam_drone_front.png` | Isometric, top, and front renders of the CAM drone (`62.32 g`, forward OV2640 lens between front props). |
+| `images/cam_module_iso.png` | Isometric render of the standalone ESP32-S3 N16R8 CAM module with OV2640 lens, FPC ribbon, microSD slot, and flash LED. |
+| `images/jungle_world_map.png` | Top-down map of the expanded jungle world generated from `config/jungle_config.json`. |
+| `images/cv_preview_animals.jpg` | Annotated OpenCV detection output showing `PARROT`, `ZEBRA`, and `TIGER` locked with tree trunks ignored. |
+
+---
 
 ## Quick Start (WSL2 Ubuntu 24.04 + Gazebo Harmonic)
 ```bash
@@ -22,12 +126,12 @@ chmod +x launch/*.sh
 # Single command: Gazebo Harmonic (w/ docked camera panes) + OpenCV Vision Bridge + Control Panel
 ./launch/launch_all.sh
 ```
-See [RUN_GUIDE.md](RUN_GUIDE.md) for the split 3-terminal workflow, controls, topic checks, and WSLg troubleshooting.
+See [RUN_GUIDE.md](RUN_GUIDE.md) for the split 3-terminal workflow, topic checks, and WSLg troubleshooting.
 
 ## Controls
 | Key / Button | Action |
-|---|---|
-| `t` | Arm & auto-takeoff all 20 drones to 1.35 m |
+| --- | --- |
+| `t` | Arm & auto-takeoff all 20 drones to `1.35 m` |
 | `l` | Auto-land gently & disarm |
 | `w` / `s` | Forward (`+X`) / Back (`-X`) |
 | `a` / `d` | Left (`+Y`) / Right (`-Y`) |
@@ -35,16 +139,11 @@ See [RUN_GUIDE.md](RUN_GUIDE.md) for the split 3-terminal workflow, controls, to
 | `q` / `e` | Yaw Left / Right (rotates entire swarm) |
 | `Space` | Hover / Brake |
 | `1` / `2` / `3` / `4` | Delta / V-Arrow / 4×5 Grid / Double 3D Ring |
-| `c` | Recall all observing CAM drones back to swarm |
-| `n` / `p` (or dropdown) | Switch which CAM drone feeds Gazebo's `JungleVision` pane |
+| `c` | Recall all observing CAM drones back to swarm (25 s cooldown) |
+| `n` / `p` (or dropdown) | Switch active CAM drone feed (Control Panel + Gazebo `JungleVision` pane) |
 | `r` | Return swarm to launch clearing |
 
 ## Verification
 ```bash
 python3 -m unittest discover -s test -v
 ```
-All 4 test modules mirror `unit0_description/test/`:
-- `test/test_gazebo_gui_layout.py` — validates `MinimalScene -> GzSceneManager -> InteractiveViewControl` order and docked `JungleRawCamera` + `JungleVision` panes
-- `test/test_world_geometry.py` — validates 10 STD + 10 CAM drones, 20 unique namespaces, 80 CW/CCW motor plugins, 10 OV2640 cameras, and 10 animals
-- `test/test_vision_detector.py` — verifies 10/10 species recognized from pixels and zero tree-trunk false positives
-- `test/test_swarm_observation.py` — verifies takeoff, `w/a/s/d` flight, single-CAM animal dispatch, staying locked to observe when fleet leaves, and recall
