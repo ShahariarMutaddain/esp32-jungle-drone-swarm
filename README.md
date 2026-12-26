@@ -44,6 +44,20 @@ Structured as a clean standalone repository mirroring [unit0_description](https:
 
 ---
 
+## Lighter Skeletonized Chassis Option (`cad_lite/`)
+
+Both variants now include a **drop-in lighter chassis option** (originals in `models/` are untouched):
+- **Non-CAM (Standard)**: `16.68 g -> 8.86 g` (**−7.82 g / −46.9%** PLA) — 0 interferences, watertight STLs
+- **CAM (`OV2640`)**: `16.72 g -> 8.96 g` (**−7.75 g / −46.4%** PLA) — 0 interferences, watertight STLs
+
+See **[cad_lite/README.md](cad_lite/README.md)** for full details, print notes, STEP assemblies, and slicer-ready millimeter STLs.
+
+| Non-CAM Lite Chassis (Top) | CAM Lite Chassis (Iso) | Full CAM Lite Assembly |
+| :---: | :---: | :---: |
+| ![Non-CAM Lite Top](images/chassis_lite_top.png) | ![CAM Lite Iso](images/chassis_cam_lite_iso.png) | ![CAM Lite Assembly](images/cam_drone_lite_iso.png) |
+
+---
+
 ## Single-Unit Build (Non-CAM & CAM) & Circuit Diagram
 
 Want to build and test **just one physical drone** — either the **standard non-CAM unit** (`ESP32-S3-DevKitC-1 N16R8`) or the **CAM unit** (`ESP32-S3 N16R8 CAM + OV2640`)? See the dedicated **[single_unit/README.md](single_unit/README.md)** guide for BOM, pinout comparison, Mermaid diagrams, Arduino IDE settings, and props-off bench-test commands.
@@ -99,6 +113,17 @@ Want to build and test **just one physical drone** — either the **standard non
 | `worlds/esp32_jungle_swarm_20.sdf` | Complete 20-drone Jungle world (10 STD + 10 CAM, 80 CW/CCW motor plugins, 10 `4 Hz` OV2640 cameras, 52 trees, 30 bushes/rocks, 10 animals, shadows off) with embedded `JungleRawCamera` and `JungleVision` `ImageDisplay` panes. |
 | `models/esp32_s3_drone/` | Standalone standard non-CAM drone model (`model.config`, `model.sdf`, and meter-scaled `meshes/*.stl`). |
 | `models/esp32_s3_cam_drone/` | Standalone CAM drone model (`model.config`, `model.sdf`, and meter-scaled `meshes/*.stl` including `chassis_cam.stl` and `esp32_s3_cam_module.stl`). |
+
+### `cad_lite/` — Lighter Skeletonized Chassis Options (Non-CAM & CAM)
+| File | Description |
+| --- | --- |
+| `cad_lite/README.md` | Mass-savings table (−46.9% / −46.4%), lightening summary, and FDM 3D-printing notes. |
+| `cad_lite/step/chassis_lite.step.zip` / `chassis_cam_lite.step.zip` | Zipped STEP files of both lighter skeletonized chassis options (drop-in replacements). |
+| `cad_lite/step/esp32_drone_assembly_lite.step.zip` / `esp32_s3_cam_drone_assembly_lite.step.zip` | Zipped full-drone STEP assemblies mounted on the lighter chassis options (0 interferences verified). |
+| `cad_lite/stl_print_mm/chassis_lite_print_mm.stl` / `chassis_cam_lite_print_mm.stl` | Millimeter-scale watertight STLs ready for direct 3D-printer slicing. |
+| `cad_lite/stl_sim_m/chassis_lite.stl` / `chassis_cam_lite.stl` | Meter-scale watertight STLs for Gazebo/ROS/MuJoCo simulation. |
+| `cad_lite/build_lite_chassis.py` | build123d generator script creating both lighter chassis options without altering originals. |
+| `cad_lite/lite_chassis_stats.json` | Exact CAD solid volume, PLA mass, and percent reduction metrics. |
 
 ### `single_unit/` — Standalone Single-Drone Hardware & Firmware
 | File | Description |
