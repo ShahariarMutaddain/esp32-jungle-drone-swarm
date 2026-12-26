@@ -81,6 +81,90 @@ flowchart LR
 
 ---
 
+## Complete Wire-by-Wire Connections (Which Wire Goes Where)
+
+> **BD135 TO-126 pinout** (hold the flat printed face toward you, legs pointing down):
+> **`Pin 1 (left) = Emitter (E)`** | **`Pin 2 (middle) = Collector (C)`** | **`Pin 3 (right) = Base (B)`**.
+>
+> **1N5819 Schottky flyback diode polarity**: **silver stripe (cathode)** connects to **`VBAT+` / Motor `(+)`**; **plain end (anode)** connects to **`BD135 Pin 2 (Collector)` / Motor `(−)`**. Installing it backwards creates a direct short across the battery.
+
+### 1. Standard (Non-CAM) Unit — `ESP32-S3-DevKitC-1 N16R8`
+
+| Subsystem | From | Wire / Component | To | Notes |
+| --- | --- | --- | --- | --- |
+| **Power** | `1S LiPo (+)` | Red wire (≥24 AWG) | `470 µF cap (+)` + all 4 motor `(+)` pads | Keep motor power leads short |
+| **Power** | `1S LiPo (−)` | Black wire (≥24 AWG) | `470 µF cap (−)` + `ESP32-S3 GND` | Star-ground hub |
+| **MCU Logic** | `3.3 V` rail | Regulated 3.3 V *(e.g. LDO from 1S or 5 V boost)* | `ESP32-S3 3V3` *(or `5V` if boosted)* | **Do not connect raw 4.2 V LiPo to `3V3`!** |
+| **MPU6050** | `GY-521 VCC` | Red wire | `ESP32-S3 3V3` | Works directly at 3.3 V |
+| **MPU6050** | `GY-521 GND` | Black wire | `ESP32-S3 GND` | Common ground |
+| **MPU6050** | `GY-521 SDA` | Signal wire | `ESP32-S3 GPIO 8` | I2C data (`400 kHz`) |
+| **MPU6050** | `GY-521 SCL` | Signal wire | `ESP32-S3 GPIO 9` | I2C clock (`400 kHz`) |
+| **MPU6050** | `XDA, XCL, AD0, INT` | — | *(leave unconnected)* | Internal pull-down sets addr `0x68` |
+| **FL Motor (CW)** | `ESP32-S3 GPIO 4` | `180 Ω` resistor | `BD135 #1 Pin 3 (Base)` | + `10 kΩ` from Base to `GND` |
+| **FL Motor (CW)** | `BD135 #1 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **FL Motor (CW)** | `BD135 #1 Pin 2 (C)` | Short wire | `FL Motor (−)` + `1N5819 #1 anode` | Switched ground |
+| **FL Motor (CW)** | `FL Motor (+)` | Red wire (check spin) | `VBAT+` + `1N5819 #1 cathode (stripe)` | Common positive rail |
+| **FR Motor (CCW)** | `ESP32-S3 GPIO 5` | `180 Ω` resistor | `BD135 #2 Pin 3 (Base)` | + `10 kΩ` from Base to `GND` |
+| **FR Motor (CCW)** | `BD135 #2 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **FR Motor (CCW)** | `BD135 #2 Pin 2 (C)` | Short wire | `FR Motor (−)` + `1N5819 #2 anode` | Switched ground |
+| **FR Motor (CCW)** | `FR Motor (+)` | White wire (check spin) | `VBAT+` + `1N5819 #2 cathode (stripe)` | Common positive rail |
+| **RL Motor (CCW)** | `ESP32-S3 GPIO 6` | `180 Ω` resistor | `BD135 #3 Pin 3 (Base)` | + `10 kΩ` from Base to `GND` |
+| **RL Motor (CCW)** | `BD135 #3 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **RL Motor (CCW)** | `BD135 #3 Pin 2 (C)` | Short wire | `RL Motor (−)` + `1N5819 #3 anode` | Switched ground |
+| **RL Motor (CCW)** | `RL Motor (+)` | White wire (check spin) | `VBAT+` + `1N5819 #3 cathode (stripe)` | Common positive rail |
+| **RR Motor (CW)** | `ESP32-S3 GPIO 7` | `180 Ω` resistor | `BD135 #4 Pin 3 (Base)` | + `10 kΩ` from Base to `GND` |
+| **RR Motor (CW)** | `BD135 #4 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **RR Motor (CW)** | `BD135 #4 Pin 2 (C)` | Short wire | `RR Motor (−)` + `1N5819 #4 anode` | Switched ground |
+| **RR Motor (CW)** | `RR Motor (+)` | Red wire (check spin) | `VBAT+` + `1N5819 #4 cathode (stripe)` | Common positive rail |
+
+*Coreless 720 motor leads typically use **Red (+)/Blue (−)** for CW and **White (+)/Black (−)** for CCW. Always confirm actual rotation with props off via `m 0 20` .. `m 3 20`.*
+
+---
+
+### 2. CAM Unit (`OV2640`) — `ESP32-S3 N16R8 CAM` *(provisional 51×28 mm pinout)*
+
+Verify silkscreen labels against your exact CAM board before soldering. Because the onboard OV2640 occupies `GPIO 4–18`, **all motor PWMs and the MPU6050 move to free pins**.
+
+| Subsystem | From | Wire / Component | To | Notes |
+| --- | --- | --- | --- | --- |
+| **Power** | `1S LiPo (+)` | Red wire (≥24 AWG) | `470 µF cap (+)` + all 4 motor `(+)` pads | Bulk cap helps avoid camera brownouts |
+| **Power** | `1S LiPo (−)` | Black wire (≥24 AWG) | `470 µF cap (−)` + `CAM board GND` | Star-ground hub |
+| **MCU Logic** | `3.3 V` rail | Regulated 3.3 V *(or 5 V boost)* | `CAM board 3V3` *(or `5V` if boosted)* | Never wire raw 4.2 V to `3V3` |
+| **MPU6050** | `GY-521 VCC` | Red wire | `CAM board 3V3` | Separate from camera SCCB bus |
+| **MPU6050** | `GY-521 GND` | Black wire | `CAM board GND` | Common ground |
+| **MPU6050** | `GY-521 SDA` | Signal wire | `CAM board GPIO 38` | Remapped I2C data |
+| **MPU6050** | `GY-521 SCL` | Signal wire | `CAM board GPIO 39` | Remapped I2C clock |
+| **FL Motor (CW)** | `CAM board GPIO 1` | `180 Ω` resistor | `BD135 #1 Pin 3 (Base)` | + `10 kΩ` Base → `GND` |
+| **FL Motor (CW)** | `BD135 #1 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **FL Motor (CW)** | `BD135 #1 Pin 2 (C)` | Short wire | `FL Motor (−)` + `1N5819 #1 anode` | Motor `(+)` + diode stripe → `VBAT+` |
+| **FR Motor (CCW)** | `CAM board GPIO 2` | `180 Ω` resistor | `BD135 #2 Pin 3 (Base)` | + `10 kΩ` Base → `GND` |
+| **FR Motor (CCW)** | `BD135 #2 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **FR Motor (CCW)** | `BD135 #2 Pin 2 (C)` | Short wire | `FR Motor (−)` + `1N5819 #2 anode` | Motor `(+)` + diode stripe → `VBAT+` |
+| **RL Motor (CCW)** | `CAM board GPIO 41` | `180 Ω` resistor | `BD135 #3 Pin 3 (Base)` | + `10 kΩ` Base → `GND` |
+| **RL Motor (CCW)** | `BD135 #3 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **RL Motor (CCW)** | `BD135 #3 Pin 2 (C)` | Short wire | `RL Motor (−)` + `1N5819 #3 anode` | Motor `(+)` + diode stripe → `VBAT+` |
+| **RR Motor (CW)** | `CAM board GPIO 42` | `180 Ω` resistor | `BD135 #4 Pin 3 (Base)` | + `10 kΩ` Base → `GND` |
+| **RR Motor (CW)** | `BD135 #4 Pin 1 (E)` | Short wire | `GND` (star ground) | Low-side return |
+| **RR Motor (CW)** | `BD135 #4 Pin 2 (C)` | Short wire | `RR Motor (−)` + `1N5819 #4 anode` | Motor `(+)` + diode stripe → `VBAT+` |
+
+#### Reserved / Do-Not-Connect Pins (CAM Unit)
+| OV2640 Camera Signal | GPIO (Internal / Reserved) |
+| --- | --- |
+| `SIOD` / `SIOC` (SCCB) | `GPIO 4` / `GPIO 5` |
+| `VSYNC` / `HREF` / `PCLK` / `XCLK` | `GPIO 6` / `GPIO 7` / `GPIO 13` / `GPIO 15` |
+| `D0–D7` (`Y2–Y9`) | `GPIO 11, 9, 8, 10, 12, 18, 17, 16` |
+| **OPI PSRAM (BOTH variants)** | **`GPIO 35, 36, 37`** — never connect! |
+| **Native USB / Strapping** | `GPIO 19, 20` (USB) · `GPIO 0, 3, 45, 46` (boot strapping) |
+
+### Quick Pre-Power Checks (Before Plugging in the 1S LiPo)
+1. Resistance between `VBAT+` and `GND` is **not** a short (check all four `1N5819` stripes face `VBAT+`).
+2. `470 µF` capacitor stripe (`−`) is on `GND`.
+3. `ESP32-S3 GND`, `MPU6050 GND`, all four `BD135 Pin 1 (E)`, and `1S LiPo (−)` share continuity.
+4. No wires attached to `GPIO 35, 36, 37` (or `GPIO 4–18` on the CAM unit).
+5. `MPU6050 VCC` is on `3V3` (not raw `VBAT+`).
+
+---
+
 ## Pin Mapping Comparison
 | Signal | Standard (Non-CAM) Unit | CAM Unit (`OV2640`, provisional) |
 | --- | --- | --- |

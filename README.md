@@ -67,6 +67,21 @@ Want to build and test **just one physical drone** — either the **standard non
 - **Non-CAM firmware**: `single_unit/esp32_s3_std_single_unit/esp32_s3_std_single_unit.ino` (GPIO 4/5/6/7 PWMs, MPU6050 on SDA=8/SCL=9, 250 Hz complementary filter + PD stabilizer, Serial arm/disarm/bench-test)
 - **CAM firmware**: `single_unit/esp32_s3_cam_single_unit/esp32_s3_cam_single_unit.ino` (remapped GPIO 1/2/41/42 PWMs, MPU6050 on SDA=38/SCL=39, OV2640 QVGA RGB565 in OPI PSRAM, starter color-blob JSON output — verify exact board pinout before wiring!)
 
+### Quick Connection Summary (Which Wire Goes Where)
+| Connection | Non-CAM Unit (`DevKitC-1 N16R8`) | CAM Unit (`N16R8 CAM + OV2640`, provisional) |
+| --- | --- | --- |
+| **FL Motor (CW)** | `GPIO 4` → `180 Ω` → `BD135 #1 Pin 3 (B)` (`10 kΩ` → `GND`); `Pin 1 (E)` → `GND`; `Pin 2 (C)` → Motor `(−)` + `1N5819 anode` | Same driver, driven by **`GPIO 1`** |
+| **FR Motor (CCW)** | `GPIO 5` → `180 Ω` → `BD135 #2 Pin 3 (B)` (`10 kΩ` → `GND`); `Pin 1 (E)` → `GND`; `Pin 2 (C)` → Motor `(−)` + `1N5819 anode` | Same driver, driven by **`GPIO 2`** |
+| **RL Motor (CCW)** | `GPIO 6` → `180 Ω` → `BD135 #3 Pin 3 (B)` (`10 kΩ` → `GND`); `Pin 1 (E)` → `GND`; `Pin 2 (C)` → Motor `(−)` + `1N5819 anode` | Same driver, driven by **`GPIO 41`** |
+| **RR Motor (CW)** | `GPIO 7` → `180 Ω` → `BD135 #4 Pin 3 (B)` (`10 kΩ` → `GND`); `Pin 1 (E)` → `GND`; `Pin 2 (C)` → Motor `(−)` + `1N5819 anode` | Same driver, driven by **`GPIO 42`** |
+| **All 4 Motors `(+)` & `1N5819` cathode (stripe)** | `1S LiPo VBAT+` (+ `470 µF` bulk cap to `GND`) | `1S LiPo VBAT+` (+ `470 µF` bulk cap to `GND`) |
+| **MPU6050 `VCC / GND`** | `3V3` / `GND` | `3V3` / `GND` |
+| **MPU6050 `SDA / SCL`** | `GPIO 8` / `GPIO 9` | **`GPIO 38` / `GPIO 39`** |
+| **OV2640 Camera Bus** | *(none)* | `GPIO 4–18` (reserved — do not attach motors/I2C) |
+| **OPI PSRAM (Never Use)** | `GPIO 35, 36, 37` | `GPIO 35, 36, 37` |
+
+*See [single_unit/README.md](single_unit/README.md) for the complete line-by-line connection tables, BD135 TO-126 pinout (`1=E, 2=C, 3=B`), power-rail caution (never wire raw 4.2 V LiPo to `3V3`), and pre-power continuity checklist.*
+
 ---
 
 ## Repository File Descriptions
@@ -165,9 +180,6 @@ sudo apt install -y git python3-numpy python3-opencv python3-tk python3-gz-trans
 
 cd ~
 git clone https://github.com/ShahariarMutaddain/esp32-jungle-drone-swarm.git
-
-rm -rf esp32-jungle-drone-swarm && git clone https://github.com/ShahariarMutaddain/esp32-jungle-drone-swarm.git
-
 cd ~/esp32-jungle-drone-swarm
 chmod +x launch/*.sh
 
