@@ -165,6 +165,9 @@ sudo apt install -y git python3-numpy python3-opencv python3-tk python3-gz-trans
 
 cd ~
 git clone https://github.com/ShahariarMutaddain/esp32-jungle-drone-swarm.git
+
+rm -rf esp32-jungle-drone-swarm && git clone https://github.com/ShahariarMutaddain/esp32-jungle-drone-swarm.git
+
 cd ~/esp32-jungle-drone-swarm
 chmod +x launch/*.sh
 
